@@ -10,414 +10,188 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    color-scheme:dark;
-    --bg:#06090A; --bg2:#0B100E; --surface:#0E1512; --surface2:#121B16;
-    --ink:#F2F7F3; --ink2:#C4D2C7; --muted:#8FA398; --line:rgba(190,230,205,.13);
-    --green:#2FE6A8; --green-dark:#25C98F; --green-soft:rgba(47,230,168,.10);
-    --lime:#C6F16D;
-    --amber:#FBBF24; --amber-soft:rgba(251,191,36,.10); --red:#FB7185; --red-soft:rgba(251,113,133,.10);
-    --dark:#0A100D; --radius:16px;
-    --shadow:0 24px 60px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.35);
-  }
+  :root{color-scheme:dark;--bg:#0A0F0C;--surface:#111813;--surface2:#16201A;--ink:#F2F7F3;--ink2:#C4D2C7;--muted:#8FA398;--line:rgba(190,230,205,.14);--green:#2FE6A8;--green-soft:rgba(47,230,168,.10);--amber:#FBBF24;--amber-soft:rgba(251,191,36,.10);--red:#FB7185;--red-soft:rgba(251,113,133,.10)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
-    background:
-      radial-gradient(900px 520px at 85% -120px, rgba(47,230,168,.14), transparent 62%),
-      radial-gradient(760px 480px at -160px 340px, rgba(198,241,109,.06), transparent 60%),
-      var(--bg);
-    color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  ::selection{background:rgba(47,230,168,.35)}
+  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:var(--green);text-decoration:none}
-  a:hover{text-decoration:underline;text-underline-offset:3px}
-  button,select,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit;min-height:44px}
+  button,select,input,textarea{font-family:inherit;min-height:44px}
   button{cursor:pointer}
   :focus-visible{outline:2px solid var(--green);outline-offset:2px}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;word-break:break-all}
-
-  /* ---------- Top bar ---------- */
-  .topbar{position:sticky;top:0;z-index:40;background:rgba(6,10,9,.78);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
-  .topbar-inner{display:flex;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
-  .live-dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 5px rgba(52,211,153,.16);flex:none}
-  .live-dot.off{background:#6B7280;box-shadow:none}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink2);white-space:nowrap}
+  .hidden{display:none!important}
+  .note,.hint{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .hint{margin-top:8px}
+  /* header */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(10,15,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
+  .brand{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .brand span{color:var(--green)}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#34D399;flex:none}
+  .live-dot.off{background:#6B7280}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);white-space:nowrap}
   .pill strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:12px}
-  .pill.testnet{background:var(--amber-soft);border-color:rgba(251,191,36,.35);color:#FDE68A}
   .spacer{flex:1}
-
-  /* ---------- Buttons ---------- */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 20px;border-radius:12px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .15s;text-decoration:none!important;white-space:nowrap;min-height:46px;background:none;color:var(--ink);max-width:100%}
-  .btn-primary{background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A;box-shadow:0 10px 28px rgba(47,230,168,.22)}
-  .btn-primary:hover{background:linear-gradient(180deg,#5CF5C2,#2BD79B)}
-  .btn-primary:active{transform:translateY(1px)}
-  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--ink)}
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 18px;border-radius:12px;border:1px solid transparent;background:none;color:var(--ink);min-height:46px;max-width:100%;text-decoration:none!important}
+  .btn-primary{background:var(--green);color:#04241A}
+  .btn-primary:hover{background:#5CF5C2}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line)}
   .btn-ghost:hover{border-color:rgba(47,230,168,.55);color:var(--green)}
-  .btn-danger{background:var(--red-soft);color:var(--red)}
-  .btn-sm{min-height:40px;padding:0 15px;font-size:13.5px;border-radius:10px}
-  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
-
-  /* ---------- Hero ---------- */
-  .hero{padding:72px 0 36px}
-  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:start}
-  .hero .label{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(47,230,168,.35);border-radius:999px;background:var(--green-soft);color:var(--green)}
-  .hero h1{font-size:clamp(46px,7.2vw,84px);line-height:.98;letter-spacing:-.045em;margin:22px 0 20px;font-weight:800}
-  .hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--green),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p.lead{font-size:17px;color:var(--ink2);max-width:60ch;margin:0 0 28px}
-  .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-  .hero-ctas .btn{min-height:50px;padding:0 22px;font-size:15px;border-radius:13px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
-  .stat{background:rgba(14,21,18,.92);padding:18px}
-  .stat b{display:block;font-size:20px;letter-spacing:-.02em;font-family:"JetBrains Mono",monospace;color:var(--ink);word-break:break-all}
-  .stat span{font-size:12px;color:var(--muted);font-weight:600}
-  .hero-card{background:linear-gradient(165deg,rgba(47,230,168,.10),rgba(255,255,255,.02) 46%),var(--surface);border:1px solid rgba(47,230,168,.22);color:var(--ink);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
-  .hero-card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
-  .hero-card p{margin:0;color:var(--muted);font-size:13.5px}
-  .mini-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-  .mini-row:last-of-type{border-bottom:none}
-  .mini-row span{color:var(--muted)}
-  .mini-row b{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;text-align:right;word-break:break-all;min-width:0}
-  .mini-row a{color:var(--green);font-family:"JetBrains Mono",monospace;font-size:12px}
-
-  /* ---------- Sections & panels ---------- */
-  section{padding:52px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
-  .sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.03em;margin:8px 0 10px;font-weight:800}
-  .sec-head p{margin:0;color:var(--muted);max-width:68ch;font-size:15px}
-  .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
-  .panel{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
-  .panel h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
-  .panel>p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
-  label.f{display:block;font-size:13px;font-weight:700;margin:18px 0 7px;color:var(--ink2)}
-  label.f:first-of-type{margin-top:6px}
-  .hint{font-size:12.5px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
-  input[type="text"],input[type="number"],textarea,select{width:100%;max-width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--ink);font-size:15px}
+  .btn-sm{min-height:40px;padding:0 14px;font-size:13.5px;border-radius:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  /* layout */
+  section{padding:28px 0 4px}
+  h2{font-size:24px;letter-spacing:-.02em;margin:0 0 4px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;overflow-wrap:break-word}
+  .panel h3{margin:0 0 4px;font-size:17px}
+  .panel>p{margin:0;color:var(--muted);font-size:13.5px}
+  .trade-grid,.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .trade-grid>*,.create-grid>*,.row2>*{min-width:0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label.f{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;color:var(--ink2)}
+  input[type="text"],input[type="number"],textarea,select{width:100%;max-width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03);color:var(--ink);font-size:15px}
   input::placeholder,textarea::placeholder{color:#64766A}
-  textarea{resize:vertical;min-height:76px}
-  input:focus,textarea:focus,select:focus{outline:2px solid rgba(47,230,168,.65);outline-offset:1px;border-color:transparent}
-  input[type="range"]{width:100%;accent-color:var(--green);min-height:36px}
+  textarea{resize:vertical;min-height:64px}
   select option{background:var(--surface);color:var(--ink)}
-  .kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .kv:last-child{border-bottom:none}
   .kv span{color:var(--muted)}
-  .kv b{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;word-break:break-all;min-width:0;color:var(--ink)}
+  .kv b{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;word-break:break-all;min-width:0}
   .progress{height:8px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
-  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:999px;transition:width .35s}
-
-  /* ---------- Launch cards ---------- */
+  .progress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .35s}
+  /* wallet bar */
+  .wallet-bar{display:flex;gap:8px 22px;flex-wrap:wrap;align-items:center;margin-top:18px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:13.5px}
+  .wallet-bar span{color:var(--muted)}
+  .wallet-bar b{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+  /* token cards */
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 17px;font-weight:700;font-size:13.5px;min-height:42px;transition:.15s}
-  .chip:hover{border-color:rgba(47,230,168,.5);color:var(--ink)}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 15px;font-weight:700;font-size:13px;min-height:38px}
   .chip[aria-pressed="true"]{background:var(--ink);color:#0A0F0C;border-color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-width:0;overflow-wrap:break-word;transition:border-color .18s,transform .18s}
-  .card:hover{border-color:rgba(47,230,168,.45);transform:translateY(-3px)}
-  .card-top{display:flex;gap:13px;align-items:center;min-width:0}
-  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-  .card h3{margin:0;font-size:17px;line-height:1.2;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;overflow-wrap:break-word}
+  .card-top{display:flex;gap:12px;align-items:center;min-width:0}
+  .avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;flex:none}
+  .card h3{margin:0;font-size:16px;line-height:1.2;min-width:0;overflow-wrap:anywhere}
   .card h3 small{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px;word-break:break-all}
-  .badge{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap;flex:none}
-  .badge.live{background:var(--green-soft);color:var(--green);border:1px solid rgba(47,230,168,.3)}
-  .badge.near{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(251,191,36,.35)}
+  .badge{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap;flex:none}
+  .badge.live{background:var(--green-soft);color:var(--green)}
+  .badge.near{background:var(--amber-soft);color:var(--amber)}
   .badge.grad{background:var(--ink);color:#0A0F0C}
-  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px}
-  .meta span{color:var(--muted);display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
+  .meta span{color:var(--muted);display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
   .meta b{font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all;color:var(--ink2)}
   .prog-head{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;flex-wrap:wrap}
   .prog-head span{color:var(--muted);font-weight:600;font-family:"JetBrains Mono",monospace;font-size:11.5px}
-  .skel{border-radius:20px;border:1px dashed var(--line);background:rgba(255,255,255,.02);min-height:200px;padding:22px;color:var(--muted);font-size:13.5px}
-
-  /* ---------- Create / trade layouts ---------- */
-  .create-grid,.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-  .create-grid>*,.trade-grid>*,.hero-grid>*,.mission-grid>*,.row2>*{min-width:0}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .preview-token{display:flex;gap:13px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;flex-wrap:wrap}
-  .seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);padding:4px;gap:4px}
-  .seg button{flex:1;border:none;border-radius:10px;background:transparent;font-weight:800;font-size:14px;color:var(--muted);min-height:46px;transition:.15s;padding:0 8px}
-  .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A}
+  .skel{border-radius:16px;border:1px dashed var(--line);min-height:150px;padding:18px;color:var(--muted);font-size:13.5px}
+  /* trade */
+  .seg{display:flex;border:1px solid var(--line);border-radius:13px;padding:4px;gap:4px;background:rgba(255,255,255,.02)}
+  .seg button{flex:1;border:none;border-radius:9px;background:transparent;font-weight:800;font-size:14px;color:var(--muted);min-height:44px;padding:0 8px}
+  .seg button[aria-pressed="true"]{background:var(--green);color:#04241A}
   .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
   .quick button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 14px;font-weight:700;font-size:12.5px;min-height:36px}
-  .quick button:hover{border-color:rgba(47,230,168,.5);color:var(--green)}
-  .fee-seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .fee-seg button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 20px;font-weight:800;font-size:14px;min-height:46px;transition:.15s}
-  .fee-seg button:hover{border-color:rgba(47,230,168,.5)}
-  .fee-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#3DF0B4,#1FC98D);border-color:transparent;color:#04241A}
-  #execTradeBtn,#launchSubmitBtn{min-height:54px;font-size:16px;border-radius:14px}
-
-  /* ---------- Code / tabs ---------- */
-  pre.code{background:#050807;border:1px solid var(--line);color:#CFE3D6;border-radius:16px;padding:18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:12.3px;line-height:1.7;margin:14px 0 0;white-space:pre}
-  pre.code .k{color:#5EEAD4} pre.code .s{color:#FCD34D} pre.code .c{color:#7A8A7E}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:12px 12px 0 0;border-bottom:none;padding:0 16px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:44px}
-  .tab[aria-selected="true"]{background:#050807;color:var(--green)}
-  .tab-body{border:1px solid var(--line);border-radius:0 16px 16px 16px;background:var(--surface);padding:8px 20px 20px;min-width:0}
-  .addr-table{width:100%;border-collapse:collapse;font-size:13px}
-  .addr-table td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  .addr-table td:first-child{font-weight:700;white-space:nowrap;color:var(--ink2)}
-  .addr-table td:nth-child(2){font-family:"JetBrains Mono",monospace;font-size:11.5px;word-break:break-all}
-
-  /* ---------- Notices / log ---------- */
-  .warn{border:1px solid rgba(251,191,36,.45);background:var(--amber-soft);color:var(--ink);border-radius:16px;padding:18px 20px;font-size:14px;margin-bottom:20px;overflow-wrap:anywhere}
-  .warn b{display:block;margin-bottom:4px;color:#FDE68A}
-  .warn code{font-family:"JetBrains Mono",monospace;font-size:12px;word-break:break-all}
-  .banner{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:16px 18px;font-size:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 0;overflow-wrap:anywhere}
-  .okbox{border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:16px;padding:16px 18px;font-size:13.5px;margin-top:16px;overflow-wrap:anywhere}
-  .errbox{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);border-radius:16px;padding:16px 18px;font-size:13.5px;margin-top:16px;overflow-wrap:anywhere}
-  .log{background:#050807;border:1px solid var(--line);color:#B9CDBF;border-radius:16px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.75;max-height:240px;overflow:auto;margin-top:16px;white-space:pre-wrap;word-break:break-all}
-  .log a{color:var(--green)}
-
-  /* ---------- Builder program ---------- */
-  .mission{background:linear-gradient(160deg,rgba(47,230,168,.09),transparent 45%),var(--surface);border:1px solid rgba(47,230,168,.2);color:var(--ink);border-radius:24px;padding:34px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
-  .mission h2{margin:10px 0 10px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;line-height:1.15}
-  .mission>p{color:var(--muted);margin:0 0 26px;max-width:68ch;font-size:15px}
-  .mission-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
-  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .checklist li{display:flex;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-  .check{width:27px;height:27px;border-radius:50%;background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:1px}
-  .checklist b{display:block;font-size:15px;margin-bottom:2px}
-  .checklist span{font-size:13.5px;color:var(--muted);display:block}
-  .checklist a{color:var(--green)}
-  .x-box{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
-  .x-box h3{margin:0 0 6px;font-size:16px}
-  .x-box p{font-size:13.5px;color:var(--muted);margin:0 0 14px;white-space:pre-wrap}
-  .dark-input{width:100%;max-width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--ink);font-size:14.5px}
-  .dark-input::placeholder{color:#64766A}
-  .dark-label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px;color:var(--ink2)}
-  .dark-label:first-of-type{margin-top:8px}
-
-  footer{padding:34px 0 52px;border-top:1px solid var(--line);margin-top:16px}
-  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
-  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#0A0F0C;padding:14px 20px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  #execTradeBtn,#launchSubmitBtn{min-height:52px;font-size:15.5px}
+  /* notices */
+  .banner{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);border-radius:14px;padding:14px 16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .okbox{border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:14px;padding:14px 16px;font-size:13.5px;margin-top:14px;overflow-wrap:anywhere}
+  .errbox{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);border-radius:14px;padding:14px 16px;font-size:13.5px;margin-top:14px;overflow-wrap:anywhere}
+  .log{background:#050807;border:1px solid var(--line);color:#B9CDBF;border-radius:14px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;max-height:220px;overflow:auto;margin-top:14px;white-space:pre-wrap;word-break:break-all}
+  footer{padding:28px 0 44px;margin-top:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#0A0F0C;padding:13px 18px;border-radius:13px;font-weight:700;font-size:14px;transition:transform .3s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
   .toast.show{transform:translate(-50%,0)}
-  .note{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
-  .hidden{display:none!important}
-
-  /* ---------- Responsive ---------- */
-  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:900px){
-    .hero-grid,.create-grid,.trade-grid,.mission-grid{grid-template-columns:1fr}
-    .hero{padding:48px 0 28px}
-  }
-  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.trade-grid,.create-grid{grid-template-columns:1fr}}
   @media(max-width:640px){
     .wrap{padding:0 16px}
-    section{padding:36px 0}
-    .panel{padding:20px 18px;border-radius:18px}
-    .mission{padding:24px 18px;border-radius:20px}
-    .hero-card{padding:22px 18px}
     .grid{grid-template-columns:1fr}
+    .panel{padding:18px 16px}
     .btn{white-space:normal;text-align:center}
-    .pill{white-space:normal}
-    .topbar-inner .pill:nth-child(4){display:none}
-    .hero-ctas .btn{flex:1 1 46%}
-    .checklist li{padding:14px}
-    .addr-table td:first-child{white-space:normal}
-    pre.code{white-space:pre-wrap;overflow-wrap:anywhere}
-    .tab-body{padding:8px 14px 16px}
-    .sec-head{margin-bottom:18px}
+    .brand{font-size:18px}
   }
-  @media(max-width:480px){.row2{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important}
-  }
+  @media(max-width:480px){.row2{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<header class="topbar">
   <div class="wrap topbar-inner">
     <span class="live-dot" id="netDot" aria-hidden="true"></span>
-    <span class="pill"><strong>GIWA Sepolia</strong> · Chain 91342</span>
-    <span class="pill" id="blockPillWrap" title="Latest block status — click to refresh" style="cursor:pointer">Block <strong id="blockPill">…</strong></span>
-    <span class="pill">SDK <strong>@ammora-protocol/sdk 0.4.4</strong></span>
-    <span class="pill testnet">Testnet — not mainnet</span>
+    <span class="brand">Lele <span>Pump</span></span>
+    <span class="pill">GIWA Sepolia · Testnet</span>
+    <span class="pill">Owner fee <strong>1.5%</strong></span>
     <span class="spacer"></span>
-    <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/sdk-quickstart" target="_blank" rel="noopener">Docs</a>
-    <a class="btn btn-ghost btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener">Builder Program</a>
-    <a class="btn btn-ghost btn-sm" href="https://sepolia-explorer.giwa.io" target="_blank" rel="noopener">Explorer</a>
     <button class="btn btn-primary btn-sm" id="walletBtn" type="button">Connect Wallet</button>
-  </div>
-</div>
-
-<div class="wrap">
-  <div class="banner hidden" id="wrongNetBanner" role="alert">
-    <div style="flex:1;min-width:220px"><b>Your wallet is not on GIWA Sepolia.</b><br><span>Launches, trades, and quotes on this page are only valid on chain 91342.</span></div>
-    <button class="btn btn-primary btn-sm" type="button" id="switchBtn">Switch to GIWA Sepolia</button>
-  </div>
-  <div class="banner hidden" id="noWalletBanner" role="note">
-    <div style="flex:1;min-width:220px"><b>No EVM wallet detected in this browser.</b><br><span>On-chain data can still be read, but connecting, launching, and trading require a wallet such as MetaMask.</span></div>
-    <a class="btn btn-primary btn-sm" href="https://metamask.io/download/" target="_blank" rel="noopener">Install MetaMask ↗</a>
-  </div>
-</div>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="label">Lele Pump · Ammora Builder Program · SDK v0.4.4 · ALC V4</span>
-        <h1>Lele Pump<br>Launch &amp; trade tokens, <em>directly on-chain.</em></h1>
-        <p class="lead">Your own memecoin launchpad on the GIWA Sepolia testnet, built for the <a href="https://ammora.org/builders" target="_blank" rel="noopener">Ammora Builder Program</a> with TypeScript SDK v0.4.4: choose your launchpad name and your share of trading fees as the owner, then launch &amp; trade directly on-chain. The launch list is read from <span class="mono">LaunchCreated</span> events on the V4 factory, quotes are fetched live from the ALC curve, and every transaction — launch, approve, buy, sell, migrate — is signed by your own wallet. Testnet only, not mainnet.</p>
-        <div class="hero-ctas">
-          <a href="#builder" class="btn btn-primary">Set Name &amp; Owner Fee</a>
-          <a href="#create" class="btn btn-ghost">＋ Create Launch</a>
-          <a href="#launches" class="btn btn-ghost">Explore Launches Live</a>
-          <a href="#trade" class="btn btn-ghost">Trade ↓</a>
-        </div>
-        <div class="stats" aria-label="Live GIWA Sepolia statistics">
-          <div class="stat"><b id="stBlock">…</b><span>Latest block (live RPC)</span></div>
-          <div class="stat"><b id="stConfigs">…</b><span>Configs registered in the Registry</span></div>
-          <div class="stat"><b id="stLaunches">…</b><span>Launches found from factory events</span></div>
-          <div class="stat"><b id="stFee">1.5%</b><span>Your chosen owner fee (preference)</span></div>
-        </div>
-        <p class="note" style="margin-top:10px" id="fetchNote">Contacting RPC <span class="mono">https://sepolia-rpc.giwa.io</span> …</p>
-      </div>
-      <aside class="hero-card" aria-label="Wallet and balances">
-        <h3>Your wallet</h3>
-        <p id="walletStatus">Not connected. Connect to see live balances and start transacting on testnet.</p>
-        <div class="mini-row"><span>Address</span><b id="wAddr">—</b></div>
-        <div class="mini-row"><span>Network</span><b id="wNet">—</b></div>
-        <div class="mini-row"><span>ETH balance (gas)</span><b id="wEth">—</b></div>
-        <div class="mini-row"><span>WETH balance (ALC quote)</span><b id="wWeth">—</b></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn btn-primary btn-sm" type="button" id="walletBtn2">Connect Wallet</button>
-          <button class="btn btn-sm hidden" type="button" id="refreshBalBtn" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">↻ Refresh balances</button>
-          <a class="btn btn-sm hidden" id="wExplorer" href="#" target="_blank" rel="noopener" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">View on Explorer ↗</a>
-        </div>
-        <div id="wrapBox" class="hidden" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
-          <b style="font-size:13.5px">Wrap / Unwrap WETH</b>
-          <p style="margin:4px 0 10px">The ALC curve uses WETH, not native ETH — they are separate balances on GIWA.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="number" id="wrapAmt" value="0.01" min="0" step="0.001" style="flex:1;min-width:110px" aria-label="Wrap amount in ETH">
-            <button class="btn btn-sm" type="button" id="wrapBtn" style="background:var(--ink);color:#0A0F0C">Wrap ETH → WETH</button>
-            <button class="btn btn-sm" type="button" id="unwrapBtn" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">Unwrap</button>
-          </div>
-        </div>
-      </aside>
-    </div>
   </div>
 </header>
 
-<!-- BUILDER PROGRAM SETUP -->
-<section id="builder" style="padding-top:6px">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label">Builder Program · ammora.org/builders</span>
-        <h2>Choose your launchpad name &amp; owner fee</h2>
-        <p>Exactly the official Builder Program flow: choose a name, set your owner fee rate (<b>1%</b>, <b>1.5%</b>, <b>2%</b>, or custom), then build &amp; test on the GIWA Sepolia testnet (Chain ID 91342) with SDK v0.4.4. Approved builders may be considered for an X spotlight from Ammora, follow-up missions on the official site, and performance reward opportunities based on trading activity, launched tokens, and active users.</p>
-      </div>
-    </div>
-    <div class="create-grid">
-      <div class="panel">
-        <h3>Name &amp; owner fee</h3>
-        <p>These choices instantly fill in the leaderboard application draft and the builder prompt below.</p>
-        <label class="f" for="lpName">Launchpad name</label>
-        <input type="text" id="lpName" value="Lele Pump" maxlength="40" placeholder="Example: Lele Launchpad">
-        <label class="f" id="feeLabel">Owner fee (your share of trading fees)</label>
-        <div class="fee-seg" role="group" aria-labelledby="feeLabel" id="feeSeg">
-          <button type="button" data-fee="1" aria-pressed="false">1%</button>
-          <button type="button" data-fee="1.5" aria-pressed="true">1.5%</button>
-          <button type="button" data-fee="2" aria-pressed="false">2%</button>
-          <button type="button" data-fee="custom" aria-pressed="false">Custom</button>
-        </div>
-        <div id="customFeeWrap" class="hidden">
-          <label class="f" for="customFee">Custom fee (%)</label>
-          <input type="number" id="customFee" value="2.5" min="0" max="10" step="0.1">
-        </div>
-        <p class="hint" id="feeNote">Chosen fee: <b>1.5%</b>. This is an owner preference — the fee that actually applies is determined by the approved/reviewed Config (the Creator/Partner split inside the Config). If the chosen fee is not supported by the Config, this page shows the supported presets and lets you choose again; no fee is ever forced silently.</p>
-        <div id="feeSupport"></div>
-        <div class="kv"><span>Launchpad name</span><b id="sumName">Lele Pump</b></div>
-        <div class="kv"><span>Chosen owner fee</span><b id="sumFee">1.5%</b></div>
-        <div class="kv"><span>Testing network</span><b>GIWA Sepolia · 91342 (testnet)</b></div>
-        <div class="kv"><span>SDK</span><b>@ammora-protocol/sdk@0.4.4</b></div>
-      </div>
-      <div class="panel">
-        <h3>Builder prompt — copy one prompt</h3>
-        <p>The official Builder Program flow: copy this prompt into your AI assistant of choice to refine the launchpad UI and rules, or use it as a summary of your project configuration.</p>
-        <pre class="code" id="builderPrompt" aria-label="Ammora builder prompt"></pre>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-primary btn-sm" type="button" id="copyPromptBtn">Copy prompt</button>
-          <a class="btn btn-ghost btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener">Open Builder Program ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Launchpad guide ↗</a>
-        </div>
-        <p class="hint">Transactions stay in preview until you confirm and sign them yourself in your wallet. This page does not connect a wallet, submit, post, or pay anything on your behalf.</p>
-      </div>
-    </div>
+<div class="wrap">
+  <div class="banner hidden" id="wrongNetBanner" role="alert">
+    <div style="flex:1;min-width:200px"><b>Wrong network.</b> Switch to GIWA Sepolia (91342).</div>
+    <button class="btn btn-primary btn-sm" type="button" id="switchBtn">Switch network</button>
   </div>
-</section>
+  <div class="banner hidden" id="noWalletBanner" role="note">
+    <div style="flex:1;min-width:200px"><b>No wallet found.</b> Install MetaMask to trade and create tokens.</div>
+    <a class="btn btn-primary btn-sm" href="https://metamask.io/download/" target="_blank" rel="noopener">Install MetaMask ↗</a>
+  </div>
 
-<!-- LAUNCHES LIVE -->
-<section id="launches" style="padding-top:10px">
+  <div class="wallet-bar" aria-label="Wallet">
+    <span>Wallet <b id="wAddr">—</b></span>
+    <span>Network <b id="wNet">—</b></span>
+    <span>ETH <b id="wEth">—</b></span>
+    <span>WETH <b id="wWeth">—</b></span>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost btn-sm hidden" type="button" id="refreshBalBtn">↻ Refresh</button>
+    <a class="btn btn-ghost btn-sm hidden" id="wExplorer" href="#" target="_blank" rel="noopener">Explorer ↗</a>
+  </div>
+</div>
+
+<!-- TOKENS -->
+<section id="launches">
   <div class="wrap">
     <div class="sec-head">
-      <div>
-        <span class="label">On-chain · Factory V4</span>
-        <h2>Launches — real data from the chain</h2>
-        <p>Read from <span class="mono">LaunchCreated</span> events on the factory <span class="mono">0x3535…68fA</span>, then enriched with live curve state (reserves, graduation threshold, status). Click <b>Trade</b> to open its curve in the panel below.</p>
-      </div>
+      <h2>Tokens</h2>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <div class="filters" role="group" aria-label="Launch filters">
+        <div class="filters" role="group" aria-label="Token filters">
           <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" type="button" data-filter="live" aria-pressed="false">Bonding</button>
-          <button class="chip" type="button" data-filter="near" aria-pressed="false">Ready to Migrate</button>
+          <button class="chip" type="button" data-filter="near" aria-pressed="false">Ready</button>
           <button class="chip" type="button" data-filter="grad" aria-pressed="false">Graduated</button>
           <button class="chip" type="button" data-filter="mine" aria-pressed="false">Mine</button>
         </div>
         <button class="btn btn-ghost btn-sm" type="button" id="rescanBtn">↻ Rescan</button>
       </div>
     </div>
-    <p class="note" id="scanStatus">Scanning factory events…</p>
+    <p class="note" id="scanStatus">Loading tokens…</p>
     <div class="grid" id="launchGrid" style="margin-top:12px"></div>
-    <p class="note" id="emptyNote" style="margin-top:14px"></p>
+    <p class="note" id="emptyNote" style="margin-top:12px"></p>
   </div>
 </section>
 
-<!-- TRADE -->
+<!-- TRADE + GRADUATION -->
 <section id="trade">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label">ALC Trading · Quote Live</span>
-        <h2>Trade on the Bonding Curve</h2>
-        <p id="tradeIntro">Pick a launch from the list above. Quotes are calculated live by the curve contract via <span class="mono">quoteExactInput</span> — not a local simulation.</p>
-      </div>
-    </div>
+    <div class="sec-head"><h2>Trade</h2></div>
     <div class="trade-grid">
       <div class="panel">
-        <h3 id="tTitle">No launch selected yet</h3>
-        <p id="tSub">Curve: —</p>
-        <svg id="quoteSvg" viewBox="0 0 560 240" width="100%" style="display:block;margin-top:8px" role="img" aria-label="Average price chart from live curve quotes">
-          <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">
-            <line x1="44" y1="200" x2="544" y2="200" stroke="var(--line)"/><line x1="44" y1="12" x2="44" y2="200" stroke="var(--line)"/>
-            <line x1="44" y1="153" x2="544" y2="153" stroke="var(--line)" stroke-dasharray="3 5"/><line x1="44" y1="106" x2="544" y2="106" stroke="var(--line)" stroke-dasharray="3 5"/><line x1="44" y1="59" x2="544" y2="59" stroke="var(--line)" stroke-dasharray="3 5"/>
-            <text x="2" y="110">price</text><text x="440" y="222">WETH in →</text>
-          </g>
-          <path id="qArea" fill="var(--green)" opacity=".12" d=""/>
-          <path id="qPath" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" d=""/>
-          <circle id="qDot" r="6" fill="var(--surface)" stroke="var(--green)" stroke-width="3" style="display:none"/>
-        </svg>
-        <p class="hint" id="chartNote">This chart is drawn from 8 live quotes to the curve contract at different buy sizes.</p>
-        <div class="progress" aria-hidden="true" style="margin-top:12px"><i id="tProg" style="width:0%"></i></div>
-        <div class="kv"><span>Graduation progress (quote reserve)</span><b id="tProgTxt">—</b></div>
+        <h3 id="tTitle">No token selected</h3>
+        <p id="tSub">Pick a token above.</p>
+        <div class="progress" aria-hidden="true" style="margin-top:16px"><i id="tProg" style="width:0%"></i></div>
+        <div class="kv"><span>Graduation progress</span><b id="tProgTxt">—</b></div>
         <div class="kv"><span>Quote reserve</span><b id="tQRes">—</b></div>
-        <div class="kv"><span>Migration threshold (quote)</span><b id="tThresh">—</b></div>
-        <div class="kv"><span>Current curve fee</span><b id="tFee">—</b></div>
-        <div class="kv"><span>Curve status</span><b id="tStatus">—</b></div>
-        <div class="kv"><span>Canonical pool (after migration)</span><b id="tPool">—</b></div>
-        <button class="btn btn-ghost hidden" type="button" id="migrateBtn" style="width:100%;margin-top:12px">Graduate / Migrate to ARL →</button>
-        <p class="hint hidden" id="migrateHint">Threshold reached. Migration is a separate transaction (<span class="mono">migrate()</span> on the curve) and can be called by any wallet that has gas.</p>
+        <div class="kv"><span>Graduation target</span><b id="tThresh">—</b></div>
+        <div class="kv"><span>Curve fee</span><b id="tFee">—</b></div>
+        <div class="kv"><span>Status</span><b id="tStatus">—</b></div>
+        <div class="kv"><span>Pool after graduation</span><b id="tPool">—</b></div>
+        <button class="btn btn-ghost hidden" type="button" id="migrateBtn" style="width:100%;margin-top:12px">Graduate / Migrate →</button>
+        <p class="hint hidden" id="migrateHint">Target reached. Review the preview, then confirm migration in your wallet.</p>
       </div>
       <div class="panel">
         <h3>Buy / Sell</h3>
-        <p>Execution follows the SDK pattern: live quote → check allowance → approve if needed → <span class="mono">swapExactInput</span> signed by your wallet.</p>
-        <div class="seg" role="group" aria-label="Trade direction" style="margin-top:10px">
-          <button type="button" id="dirBuy" aria-pressed="true">Buy (WETH → Token)</button>
-          <button type="button" id="dirSell" aria-pressed="false">Sell (Token → WETH)</button>
+        <div class="seg" role="group" aria-label="Trade direction" style="margin-top:12px">
+          <button type="button" id="dirBuy" aria-pressed="true">Buy</button>
+          <button type="button" id="dirSell" aria-pressed="false">Sell</button>
         </div>
         <label class="f" for="tradeAmt" id="tradeAmtLabel">Amount of WETH to spend</label>
         <input type="number" id="tradeAmt" value="0.001" min="0" step="0.0005">
@@ -427,17 +201,25 @@
           <button type="button" data-amt="0.05">0.05</button>
           <button type="button" data-amt="0.1">0.1</button>
         </div>
-        <label class="f" for="slipSel">Slippage tolerance</label>
+        <label class="f" for="slipSel">Slippage</label>
         <select id="slipSel"><option value="50">0.5%</option><option value="100" selected>1%</option><option value="200">2%</option><option value="500">5%</option></select>
-        <div class="kv" style="margin-top:10px"><span>Your token-in balance</span><b id="qBal">—</b></div>
-        <div class="kv"><span>Estimated received (live quote)</span><b id="qOut">—</b></div>
-        <div class="kv"><span>Fee (included in the quote)</span><b id="qFee">—</b></div>
-        <div class="kv"><span>Minimum received (after slippage)</span><b id="qMin">—</b></div>
-        <div class="kv"><span>Allowance to the curve</span><b id="qAllow">—</b></div>
-        <p class="hint" id="quoteNote">Select a launch first to fetch a quote.</p>
-        <div id="tradePlan" class="hidden" style="border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:13.5px"></div>
+        <div class="kv" style="margin-top:8px"><span>Your balance</span><b id="qBal">—</b></div>
+        <div class="kv"><span>You get (live quote)</span><b id="qOut">—</b></div>
+        <div class="kv"><span>Fee</span><b id="qFee">—</b></div>
+        <div class="kv"><span>Minimum received</span><b id="qMin">—</b></div>
+        <div class="kv"><span>Allowance</span><b id="qAllow">—</b></div>
+        <p class="hint" id="quoteNote">Select a token first.</p>
+        <div id="tradePlan" class="hidden" style="border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:13.5px"></div>
         <button class="btn btn-primary" type="button" id="execTradeBtn" style="width:100%;margin-top:12px" disabled>Connect your wallet first</button>
         <button class="btn btn-ghost hidden" type="button" id="cancelTradePlanBtn" style="width:100%;margin-top:8px">Cancel preview</button>
+        <div id="wrapBox" class="hidden" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
+          <b style="font-size:13.5px">Wrap / Unwrap WETH</b>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <input type="number" id="wrapAmt" value="0.01" min="0" step="0.001" style="flex:1;min-width:100px" aria-label="Wrap amount in ETH">
+            <button class="btn btn-ghost btn-sm" type="button" id="wrapBtn">Wrap ETH → WETH</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="unwrapBtn">Unwrap</button>
+          </div>
+        </div>
         <div class="log hidden" id="txLog" aria-live="polite"></div>
       </div>
     </div>
@@ -447,236 +229,65 @@
 <!-- CREATE -->
 <section id="create">
   <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="label">Launchpad Builder · Factory V4</span>
-        <h2>Create a Launch — a real transaction</h2>
-        <p>This form calls <span class="mono">createLaunch(name, symbol, metadataURI, configId)</span> on the Ammora factory. There is no default Config: you must enter your own <b>Config ID + hash</b> from a policy you have already reviewed, then pass the live <b>graduation-readiness gate</b> before the launch button activates. Simulation (<span class="mono">eth_call</span>) only runs after the gate passes.</p>
+    <div class="sec-head"><h2>Create Token</h2></div>
+    <form class="panel" id="createForm" style="max-width:640px">
+      <label class="f" for="fName" style="margin-top:0">Token name</label>
+      <input type="text" id="fName" value="Lele Coin" maxlength="32" required>
+      <label class="f" for="fSymbol">Symbol</label>
+      <input type="text" id="fSymbol" value="LELE" maxlength="10" required style="text-transform:uppercase">
+      <label class="f" for="fDesc">Description</label>
+      <textarea id="fDesc">A community token launched through Lele Pump on GIWA Sepolia.</textarea>
+      <label class="f" for="fConfig">Config ID</label>
+      <input type="number" id="fConfig" value="" min="1" step="1" placeholder="Config ID you reviewed">
+      <label class="f" for="fConfigHash">Config hash</label>
+      <input type="text" id="fConfigHash" value="" spellcheck="false" placeholder="0x…">
+      <p class="hint">Owner fee: <b id="createFeeEcho">1.5%</b>. Config 6 is blocked. Enter a Config ID + hash you reviewed — launch unlocks only after the safety gate passes.</p>
+      <div class="quick" aria-label="Example Configs to inspect">
+        <span class="note">Inspect:</span>
+        <button type="button" data-cfg="67">Config #67</button>
+        <button type="button" data-cfg="76">Config #76</button>
       </div>
-    </div>
-    <div class="warn" role="note"><b>Official readiness warning (Ammora docs): do not use Config 6 for new launches — and there is no automatic replacement Config.</b>
-    Blocked identity: GIWA Sepolia <span class="mono">91342</span> / Registry <span class="mono">0x6d043014972b87406C4757a5f2d655A24e0b0aF9</span> / Config <span class="mono">6</span> / hash <span class="mono">0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667</span>. That policy can sell out the base inventory and make migration fail. The block is enforced in the picker, in live verification, <i>and</i> in the Create path right before signing — not just as text. Config #10 is only a historical test observation, <b>not</b> a default and not an automatic replacement: this page does not fill it in for you.</div>
-    <div class="create-grid">
-      <form class="panel" id="createForm">
-        <h3>Token configuration</h3>
-        <p>Name, symbol, and description are packaged into a <span class="mono">data:application/json</span> metadataURI — the same pattern as real launches on this factory.</p>
-        <label class="f" for="fName">Token name</label>
-        <input type="text" id="fName" value="Lele Coin" maxlength="32" required>
-        <div class="row2">
-          <div><label class="f" for="fSymbol">Symbol</label><input type="text" id="fSymbol" value="LELE" maxlength="10" required style="text-transform:uppercase"></div>
-          <div><label class="f" for="fDecimalsNote">Decimals &amp; supply</label><input type="text" id="fDecimalsNote" value="Set by the Config" disabled></div>
-        </div>
-        <label class="f" for="fDesc">Description</label>
-        <textarea id="fDesc">A community token launched through Lele Pump on GIWA Sepolia.</textarea>
-        <label class="f" for="fConfig">Config ID in the ALC Registry — must come from a policy you reviewed</label>
-        <input type="number" id="fConfig" value="" min="1" step="1" placeholder="Not selected yet — enter the Config ID you reviewed">
-        <label class="f" for="fConfigHash">Expected Config hash (from the same policy)</label>
-        <input type="text" id="fConfigHash" value="" spellcheck="false" placeholder="0x… (immutable Config hash from the policy you reviewed)">
-        <p class="hint">This ID + hash pair is the identity being qualified — exactly the docs model: an <i>approved Config</i> is the ID/hash chosen by your own wallet/application policy, not an Ammora allowlist and not a suggestion from this page. Without a hash that matches the Registry, the status is <b>UNQUALIFIED</b> and Create stays locked.</p>
-        <div class="quick" aria-label="Example Configs to inspect">
-          <span class="note" style="align-self:center">Inspect only (you must still qualify it yourself):</span>
-          <button type="button" data-cfg="67">Config #67 (used by a live launch)</button>
-          <button type="button" data-cfg="76">Config #76 (used by a live launch)</button>
-        </div>
-        <p class="hint">Your chosen owner fee in the Builder Program section (<b id="createFeeEcho">1.5%</b>) only applies if the Config you qualify actually supports that split — check the Creator/Partner split in the Config before launching. Your token decimals, total supply, curve, threshold, and fee split are inherited from the selected Config — exactly the Ammora model: one Config is reused for many tokens. The inspect buttons above only fill in the ID for the gate to check; they never fill in the hash and never qualify any Config automatically.</p>
-        <button class="btn btn-ghost" type="button" id="verifyCfgBtn" style="width:100%;margin-top:10px">1 · Verify Config + Graduation-Readiness Gate (live)</button>
-        <div id="cfgResult"></div>
-        <div id="readinessBox"></div>
-        <button class="btn btn-ghost" type="button" id="simBtn" style="width:100%;margin-top:10px" disabled>2 · Simulate launch (eth_call) — locked until the gate passes</button>
-        <div id="simResult"></div>
-        <button class="btn btn-primary" type="submit" id="launchSubmitBtn" style="width:100%;margin-top:14px" disabled>3 · Launch locked — select &amp; qualify a Config first</button>
-        <p class="hint">The launch button only activates after the gate reports <b>QUALIFIED</b> on the same chain snapshot, and the identity + invariants are re-checked right before the wallet is asked to sign. A passing launch sends a transaction to the factory <span class="mono">0x35353a2D…ab68fA</span> with a value of 0 ETH (sending ETH would revert). Testnet gas still applies.</p>
-      </form>
-      <div class="panel">
-        <h3>Preview &amp; SDK pattern</h3>
-        <p>A token preview from the form + the official code pattern for the same flow via the SDK.</p>
-        <div class="preview-token">
-          <div class="avatar" id="pvAvatar" style="background:#0E7A5F">LE</div>
-          <div style="min-width:0"><b id="pvName">Lele Coin</b><div class="mono" style="font-size:11.5px;color:var(--muted)" id="pvMeta">$LELE · No Config selected yet · GIWA Sepolia</div></div>
-          <span class="badge live" style="margin-left:auto">Draft</span>
-        </div>
-        <div class="kv"><span>Metadata URI</span><b id="pvUri">—</b></div>
-        <pre class="code" id="sdkPreview" aria-label="SDK code for this launch"></pre>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-ghost btn-sm" type="button" id="copyPlanBtn">Copy code</button>
-          <a class="btn btn-ghost btn-sm" href="https://www.npmjs.com/package/@ammora-protocol/sdk" target="_blank" rel="noopener">Package on npm ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Guide: Build a launchpad ↗</a>
-        </div>
-        <div id="launchResult"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DEPLOYMENT & SDK -->
-<section id="sdk">
-  <div class="wrap">
-    <div class="sec-head"><div>
-      <span class="label">Developers · SDK 0.4.4</span>
-      <h2>Auto-route deployment &amp; SDK integration</h2>
-      <p>The addresses below are the <span class="mono">giwaSepoliaAutoRouteDeployment</span> from the pinned deployment catalog of <span class="mono">@ammora-protocol/sdk@0.4.4</span> (slot <span class="mono">v4-auto-route-20260917</span>, start block 36220000) — verified from the official v0.4.4 package and identical to the deployment this page uses for all live calls on GIWA Sepolia 91342.</p>
-    </div></div>
-    <div class="create-grid">
-      <div class="panel">
-        <h3>Contract addresses (GIWA Sepolia)</h3>
-        <p>Click an address to open it in the explorer.</p>
-        <table class="addr-table" id="addrTable"></table>
-        <div class="kv" style="margin-top:8px"><span>Live verification — code at the factory</span><b id="vFactory">…</b></div>
-        <div class="kv"><span>Live verification — Config #6</span><b id="vCfg6">…</b></div>
-        <div class="kv"><span>Graduation gate — Create</span><b id="vGate">Locked: no Config has been explicitly qualified yet</b></div>
-      </div>
-      <div>
-        <div class="tabs" role="tablist" aria-label="SDK code examples">
-          <button class="tab" role="tab" aria-selected="true" data-tab="t1" type="button">1 · Deployment</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="t2" type="button">2 · Quote &amp; Trade (ALCClient)</button>
-          <button class="tab" role="tab" aria-selected="false" data-tab="t3" type="button">3 · Launch</button>
-        </div>
-        <div class="tab-body">
-          <div data-pane="t1">
-            <pre class="code"><span class="c">// npm install --save-exact @ammora-protocol/sdk@0.4.4 viem</span>
-<span class="k">import</span> { giwaSepoliaAutoRouteDeployment } <span class="k">from</span> <span class="s">"@ammora-protocol/sdk"</span>;
-
-<span class="k">const</span> deployment = giwaSepoliaAutoRouteDeployment;
-<span class="k">if</span> (deployment.chain.id !== <span class="s">91342</span>) <span class="k">throw new</span> Error(<span class="s">"GIWA Sepolia required"</span>);
-<span class="k">if</span> (deployment.contracts.launch.protocolVersion !== <span class="s">4</span>)
-  <span class="k">throw new</span> Error(<span class="s">"Requires V4 Launch deployment"</span>);
-<span class="c">// factory:  0x35353a2Dab7426EcCAe6f5FB267702a542ab68fA</span>
-<span class="c">// registry: 0x6d043014972b87406C4757a5f2d655A24e0b0aF9</span>
-<span class="c">// WETH:     0x4200000000000000000000000000000000000006</span></pre>
-          </div>
-          <div data-pane="t2" class="hidden">
-            <pre class="code"><span class="k">import</span> { ALCClient } <span class="k">from</span> <span class="s">"@ammora-protocol/sdk"</span>;
-<span class="c">// In the browser: sign via the connected wallet WalletClient.</span>
-<span class="c">// The connected client reads live state &amp; binds the quote to that state.</span>
-<span class="k">const</span> alc = <span class="k">new</span> ALCClient(publicClient, curveAddress, registry);
-<span class="k">const</span> state = <span class="k">await</span> alc.getState();
-<span class="k">const</span> plan = <span class="k">await</span> alc.planSwapExactInput({
-  includedAmountIn, baseForQuote: <span class="s">false</span>, allowPartialFill: <span class="s">true</span>,
-  slippageBps: <span class="s">100</span>, recipient: account,
-  deadline: BigInt(Math.floor(Date.now()/<span class="s">1000</span>) + <span class="s">600</span>),
-});
-<span class="c">// plan.approvalRequirement → approve first if needed,</span>
-<span class="c">// lalu walletClient.sendTransaction(plan.transaction)</span></pre>
-          </div>
-          <div data-pane="t3" class="hidden">
-            <pre class="code"><span class="c">// Launch = one V4 factory call (payable, value 0):</span>
-<span class="c">// createLaunch(name, symbol, metadataURI, configId)</span>
-<span class="c">// → returns (token, curve); the LaunchCreated event</span>
-<span class="c">//   is the final identity from the receipt.</span>
-<span class="c">//</span>
-<span class="c">// Via ALCClient, the official pattern is:</span>
-<span class="c">// 1) getConfig(configId) — verify enabled + hash,</span>
-<span class="c">//    DO NOT use Config 6 (hash 0x60489087…e667).</span>
-<span class="c">// 2) planLaunchWithTokenConfig({ factory, name, symbol,</span>
-<span class="c">//    metadataURI, creatorMetadataURI, configId, tokenDecimals })</span>
-<span class="c">// 3) Wallet signs &amp; submits; save the hash, reconcile the receipt.</span></pre>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <a class="btn btn-primary btn-sm" href="https://docs.ammora.org/guides/sdk-quickstart" target="_blank" rel="noopener">SDK Quickstart ↗</a>
-            <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Launchpad Guide ↗</a>
-            <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/agent-launchpad" target="_blank" rel="noopener">Agent Launchpad ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LOCAL SETUP + TESTNET WALKTHROUGH -->
-<section id="setup">
-  <div class="wrap">
-    <div class="sec-head"><div>
-      <span class="label">Developers · Local Setup</span>
-      <h2>Local setup &amp; testnet walkthrough</h2>
-      <p>Lele Pump is built on the Ammora TypeScript SDK pinned to exactly version <span class="mono">0.4.4</span> and its pinned deployment catalog (<span class="mono">giwaSepoliaAutoRouteDeployment</span>) for GIWA Sepolia, chain ID 91342. Follow <a href="https://docs.ammora.org/#launchpad-builder" target="_blank" rel="noopener">docs.ammora.org/#launchpad-builder</a>.</p>
-    </div></div>
-    <div class="create-grid">
-      <div class="panel">
-        <h3>Local setup</h3>
-        <p>Node.js 18+ and an EVM wallet (e.g. MetaMask) are required.</p>
-        <pre class="code">mkdir lele-pump &amp;&amp; cd lele-pump
-npm init -y
-npm install --save-exact @ammora-protocol/sdk@0.4.4
-npm install viem</pre>
-        <div class="kv"><span>Chain</span><b>GIWA Sepolia · 91342</b></div>
-        <div class="kv"><span>RPC</span><b>https://sepolia-rpc.giwa.io</b></div>
-        <div class="kv"><span>Explorer</span><b>https://sepolia-explorer.giwa.io</b></div>
-        <div class="kv"><span>Project preferences</span><b>{"name":"Lele Pump","preferredOwnerFeePercent":1.5}</b></div>
-        <p class="hint">Never commit a private key / seed phrase. In the browser, every transaction is signed by the connected wallet; the app only prepares quotes and transaction plans.</p>
-        <button class="btn btn-ghost btn-sm" type="button" id="copyInstallBtn">Copy install command</button>
-      </div>
-      <div class="panel">
-        <h3>Walkthrough testnet</h3>
-        <p>Every step is on testnet — the tokens have no real-money value.</p>
-        <ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.9">
-          <li>Get test ETH from the <a href="https://faucet.giwa.io" target="_blank" rel="noopener">faucet GIWA</a> for gas.</li>
-          <li>Connect your wallet and switch to GIWA Sepolia (91342).</li>
-          <li>Wrap some ETH into WETH (ALC curve quotes use WETH).</li>
-          <li>Choose the name <b>Lele Pump</b> and an owner fee of <b>1.5%</b> — supported presets: 1%, 1.5%, 2%.</li>
-          <li>In Create: enter the Config ID + hash from a policy you reviewed, pass the graduation gate, simulate, review the transaction plan + estimated fees, then confirm signing.</li>
-          <li>In Trade: select a launch, fetch a live quote, review the preview (amount in/out, fee, minimum received, approve step if needed), then confirm the buy/sell.</li>
-          <li>Watch graduation progress; when the threshold is reached, review and then confirm migration to the canonical pool.</li>
-          <li>Verify every transaction hash in the explorer before moving on.</li>
-        </ol>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BUILDER PROGRAM: LIFECYCLE + LEADERBOARD DRAFT -->
-<section id="program">
-  <div class="wrap">
-    <div class="mission">
-      <span class="label" style="color:#7DD3A8">Ammora Builder Program · Testnet GIWA Sepolia 91342</span>
-      <h2>Your launchpad lifecycle checklist</h2>
-      <p>Work through these in order on testnet. The official leaderboard is ranked by indexed partner fees from GIWA launch curves (in WETH); approved projects appear once their fee/volume data qualifies. <b style="color:#fff">An X post is not required</b> — X announcements &amp; spotlights are chosen by Ammora after review, not something you must post yourself.</p>
-      <div class="mission-grid">
-        <ul class="checklist">
-          <li><span class="check">1</span><div><b>Choose your name &amp; owner fee</b><span id="lifeStep1">Name: Lele Pump · chosen owner fee: 1.5% (1% / 1.5% / 2% / custom). Set it in the Builder Program section above.</span></div></li>
-          <li><span class="check">2</span><div><b>Prepare your own Config policy</b><span>Fees, the Creator/Partner split, the curve, and the graduation threshold live in the Config. Enter the <b>Config ID + hash</b> from a policy you have already reviewed in the Create form and pass the graduation-readiness gate — Config 6 stays blocked, with no automatic replacement.</span></div></li>
-          <li><span class="check">3</span><div><b>Connect your wallet on GIWA Sepolia (91342)</b><span>Fund test ETH for gas and WETH for curve quotes (separate balances). Every transaction is signed by your own wallet; this page never holds your keys.</span></div></li>
-          <li><span class="check">4</span><div><b>Create your first token launch</b><span>Simulate with <span class="mono" style="color:#7DD3A8">eth_call</span> first after the gate is QUALIFIED, then send <span class="mono" style="color:#7DD3A8">createLaunch</span> to the V4 factory and save the hash + token/curve addresses from the receipt.</span></div></li>
-          <li><span class="check">5</span><div><b>Test buys &amp; sells on the bonding curve</b><span>Quote live from the curve, check the fee and minimum received before approving &amp; <span class="mono" style="color:#7DD3A8">swapExactInput</span>. Show the transaction plan and estimated fees before requesting a signature.</span></div></li>
-          <li><span class="check">6</span><div><b>Graduation → migration to the pool</b><span>The final buy reaches the threshold, then a separate migration transaction (<span class="mono" style="color:#7DD3A8">migrate()</span>) opens the canonical pool. Verify the pool from the receipt before trading further there.</span></div></li>
-          <li><span class="check">7</span><div><b>Claim Creator / Partner fees</b><span>Accumulated fees are claimed by the entitled wallet through the FeeVault — this is where your owner fee share collects from trading activity.</span></div></li>
-          <li><span class="check">8</span><div><b>Register your launchpad for the leaderboard</b><span>Prepare the application draft on the right, then register / request a ranking review through the official Builder Program. The draft on this page is not sent anywhere.</span></div></li>
-        </ul>
-        <div class="x-box">
-          <h3>Leaderboard application draft — not sent yet</h3>
-          <label class="dark-label" for="appName">Project name</label>
-          <input class="dark-input" type="text" id="appName" value="Lele Pump" maxlength="60" placeholder="Your launchpad project name">
-          <label class="dark-label" for="appWebsite">Website</label>
-          <input class="dark-input" type="text" id="appWebsite" value="" placeholder="https://… (your launchpad link)" spellcheck="false">
-          <label class="dark-label" for="appTelegram">Telegram contact</label>
-          <input class="dark-input" type="text" id="appTelegram" value="" placeholder="@username Telegram" spellcheck="false">
-          <label class="dark-label" for="appX">X contact</label>
-          <input class="dark-input" type="text" id="appX" value="" placeholder="@username X" spellcheck="false">
-          <label class="dark-label" for="appDraft">Draft preview</label>
-          <textarea class="dark-input" id="appDraft" rows="8" readonly aria-label="Leaderboard application draft preview"></textarea>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <button class="btn btn-primary btn-sm" type="button" id="copyDraftBtn">Copy application draft</button>
-            <a class="btn btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)">Register in the Builder Program ↗</a>
-          </div>
-          <p style="margin-top:12px;font-size:12.5px">This draft is only prepared in your browser — nothing is submitted from this page. Send it yourself via <a href="https://ammora.org/builders" target="_blank" rel="noopener" style="color:#7DD3A8">ammora.org/builders</a> once the testnet lifecycle on the left is done. An X post is not required to join the program.</p>
-        </div>
-      </div>
-    </div>
+      <button class="btn btn-ghost" type="button" id="verifyCfgBtn" style="width:100%;margin-top:14px">1 · Verify Config</button>
+      <div id="cfgResult"></div>
+      <div id="readinessBox"></div>
+      <button class="btn btn-ghost" type="button" id="simBtn" style="width:100%;margin-top:10px" disabled>2 · Simulate</button>
+      <div id="simResult"></div>
+      <button class="btn btn-primary" type="submit" id="launchSubmitBtn" style="width:100%;margin-top:12px" disabled>3 · Launch locked</button>
+      <div id="launchResult"></div>
+    </form>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <span><b style="color:var(--ink)">Lele Pump</b> — live on the GIWA Sepolia testnet.</span>
-    <span class="spacer"></span>
-    <a href="https://ammora.org/builders" target="_blank" rel="noopener">Builder Program</a>
-    <a href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Docs</a>
-    <a href="https://www.npmjs.com/package/@ammora-protocol/sdk" target="_blank" rel="noopener">npm SDK</a>
-    <a href="https://sepolia-explorer.giwa.io" target="_blank" rel="noopener">Explorer</a>
-    <span>Testnet tokens have no value — do not use mainnet funds.</span>
-  </div>
+  <div class="wrap">Lele Pump · GIWA Sepolia testnet · Owner fee 1.5% · Powered by <a href="https://ammora.org/builders" target="_blank" rel="noopener">Ammora</a></div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Hidden state kept for on-chain logic (fee 1.5%, name, gate checks). Not shown. -->
+<div hidden aria-hidden="true">
+  <button id="walletBtn2" type="button">Connect Wallet</button>
+  <span id="blockPillWrap"><strong id="blockPill">…</strong></span>
+  <span id="stBlock"></span><span id="stConfigs"></span><span id="stLaunches"></span><span id="stFee">1.5%</span>
+  <p id="fetchNote"></p><p id="tradeIntro"></p><p id="chartNote"></p>
+  <input type="text" id="lpName" value="Lele Pump">
+  <div id="feeSeg">
+    <button type="button" data-fee="1" aria-pressed="false">1%</button>
+    <button type="button" data-fee="1.5" aria-pressed="true">1.5%</button>
+    <button type="button" data-fee="2" aria-pressed="false">2%</button>
+    <button type="button" data-fee="custom" aria-pressed="false">Custom</button>
+  </div>
+  <div id="customFeeWrap" class="hidden"><input type="number" id="customFee" value="2.5"></div>
+  <p id="feeNote"></p><div id="feeSupport"></div>
+  <b id="sumName"></b><b id="sumFee"></b><span id="lifeStep1"></span>
+  <pre id="builderPrompt"></pre><button id="copyPromptBtn" type="button"></button>
+  <input type="text" id="appName" value="Lele Pump"><input type="text" id="appWebsite"><input type="text" id="appTelegram"><input type="text" id="appX">
+  <textarea id="appDraft"></textarea><button id="copyDraftBtn" type="button"></button><button id="copyInstallBtn" type="button"></button>
+  <table id="addrTable"></table><b id="vFactory"></b><b id="vCfg6"></b><b id="vGate"></b>
+  <div id="pvAvatar"></div><b id="pvName"></b><div id="pvMeta"></div><b id="pvUri"></b>
+  <pre id="sdkPreview"></pre><button id="copyPlanBtn" type="button"></button>
+  <svg viewBox="0 0 560 240"><path id="qArea" d=""/><path id="qPath" d=""/><circle id="qDot" r="6" style="display:none"/></svg>
+</div>
 
 <script>
 (function(){
@@ -1053,8 +664,8 @@ npm install viem</pre>
     });
   }
   function scanLaunches(){
-    $("#scanStatus").textContent = "Scanning LaunchCreated events backwards from the latest block (max ~72,000 blocks)…";
-    $("#launchGrid").innerHTML = '<div class="skel">Contacting the V4 factory on GIWA Sepolia…</div><div class="skel">Reading LaunchCreated events…</div><div class="skel">Loading live curve state…</div>';
+    $("#scanStatus").textContent = "Loading tokens from chain…";
+    $("#launchGrid").innerHTML = '<div class="skel">Loading tokens…</div>';
     return rpc("eth_blockNumber", []).then(function(b){
       var latest = BigInt(b); var found = []; var chunks = 0;
       function nextChunk(){
@@ -1087,7 +698,7 @@ npm install viem</pre>
       launches = enriched; scanDone = true;
       $("#stLaunches").textContent = launches.length + " latest";
       $("#fetchNote").innerHTML = "Last read from RPC <span class='mono'>sepolia-rpc.giwa.io</span> · " + new Date().toLocaleTimeString("en-US") + " · Rescan anytime with the button in the Launches section.";
-      $("#scanStatus").textContent = launches.length ? ("Showing the " + launches.length + " latest on-chain launches from the V4 factory.") : "No launches found in the scanned range — try rescanning.";
+      $("#scanStatus").textContent = launches.length ? ("Showing " + launches.length + " latest tokens.") : "No tokens found — try Rescan.";
       renderLaunches(currentFilter);
     }).catch(function(e){
       $("#launchGrid").innerHTML = "";
@@ -1114,15 +725,15 @@ npm install viem</pre>
         '<div class="card-top"><div class="avatar" style="background:'+COLORS[idx%COLORS.length]+'">'+esc((t.sym||"?").slice(0,2).toUpperCase())+'</div>'+
         '<h3>'+esc(t.name)+'<small>$'+esc(t.sym)+' · Config #'+t.configId.toString()+'</small></h3>'+badgeFor(t.kind)+'</div>'+
         (t.desc ? '<p style="margin:0;font-size:13.5px;color:var(--ink2)">'+esc(t.desc.slice(0,140))+'</p>' : '')+
-        '<div class="meta"><div><span>Token</span><b>'+shortAddr(t.token)+'</b></div><div><span>Kurva ALC</span><b>'+shortAddr(t.curve)+'</b></div>'+
+        '<div class="meta"><div><span>Token</span><b>'+shortAddr(t.token)+'</b></div><div><span>Curve</span><b>'+shortAddr(t.curve)+'</b></div>'+
         '<div><span>Creator</span><b>'+shortAddr(t.creator)+'</b></div><div><span>Block</span><b>'+t.block.toLocaleString("en-US")+'</b></div></div>'+
         '<div><div class="prog-head">Graduation <span>'+fmtNum(t.qRes,18,4)+' / '+fmtNum(t.thresh,18,2)+' WETH</span></div>'+
         '<div class="progress" style="margin-top:6px"><i style="width:'+t.pct+'%"></i></div></div>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-trade="'+esc(t.curve)+'" style="flex:1">'+(t.graduated?"View Pool":"Trade on Curve")+'</button>'+
-        '<a class="btn btn-ghost" href="'+EXPLORER+"/tx/"+t.tx+'" target="_blank" rel="noopener">Tx Launch ↗</a></div>';
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-trade="'+esc(t.curve)+'" style="flex:1">'+(t.graduated?"View Pool":"Trade")+'</button>'+
+        '<a class="btn btn-ghost" href="'+EXPLORER+"/tx/"+t.tx+'" target="_blank" rel="noopener">Tx ↗</a></div>';
       grid.appendChild(el);
     });
-    $("#emptyNote").textContent = shown===0 ? (currentFilter==="mine" ? "No launches from this wallet in the scan results yet. Launch your first token with the Create form below!" : "No launches match this filter.") : "";
+    $("#emptyNote").textContent = shown===0 ? (currentFilter==="mine" ? "No tokens from this wallet yet." : "No tokens match this filter.") : "";
     $$("[data-trade]").forEach(function(b){ b.addEventListener("click", function(){
       var t = launches.filter(function(x){ return x.curve === b.getAttribute("data-trade"); })[0];
       if (t) selectLaunch(t);
@@ -1257,7 +868,7 @@ npm install viem</pre>
   }
   function updateExecBtn(){
     var btn = $("#execTradeBtn");
-    if (!sel){ btn.disabled = true; btn.textContent = "Select a launch first"; return; }
+    if (!sel){ btn.disabled = true; btn.textContent = "Select a token first"; return; }
     if (!account){ btn.disabled = false; btn.textContent = "Connect wallet to trade"; return; }
     if (walletChain !== CHAIN_ID){ btn.disabled = false; btn.textContent = "Switch to GIWA Sepolia to trade"; return; }
     btn.disabled = false;
@@ -1454,20 +1065,20 @@ npm install viem</pre>
     return false;
   }
   function gateGuidance(){
-    return 'Choose a policy you have already reviewed: (1) create your own Config through the owner flow in the docs (templates must be re-qualified, with the beneficiary changed to yours), or (2) use a Config whose ID + hash you have reviewed from your wallet/application policy. Paste the ID + hash here, then run the gate. This page does not provide an automatic replacement Config.';
+    return 'Paste a Config ID + hash you reviewed, then verify. No automatic replacement Config.';
   }
   function setGate(status, detail){
     cfgGate.status = status;
     cfgVerified = status === "qualified" ? { id: cfgGate.id, enabled: true, hash: cfgGate.hash, readiness: cfgGate.readiness } : null;
     var sim = $("#simBtn"), sub = $("#launchSubmitBtn");
     if (status === "qualified"){
-      sim.disabled = false; sim.textContent = "2 · Simulate with launch (eth_call)";
-      sub.disabled = false; sub.textContent = "3 · Launch Token On-Chain →";
+      sim.disabled = false; sim.textContent = "2 · Simulate";
+      sub.disabled = false; sub.textContent = "3 · Preview Launch →";
       $("#vGate").textContent = "✓ QUALIFIED — Config #" + cfgGate.id.toString() + " · block " + (cfgGate.block || "—");
     } else {
-      sim.disabled = true; sim.textContent = "2 · Simulate launch (eth_call) — locked until the gate passes";
+      sim.disabled = true; sim.textContent = "2 · Simulate (locked)";
       sub.disabled = true;
-      sub.textContent = status === "blocked" ? "3 · Launch BLOCKED by the graduation gate" : "3 · Launch locked — select & qualify a Config first";
+      sub.textContent = status === "blocked" ? "3 · Launch blocked" : "3 · Launch locked";
       $("#vGate").textContent = status === "blocked" ? "⛔ BLOCKED — Create is not available for this Config" : "Locked: no Config has been explicitly qualified yet";
     }
     if (detail !== undefined && detail !== null) $("#vGate").title = detail;
