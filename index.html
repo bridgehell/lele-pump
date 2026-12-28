@@ -1,199 +1,230 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
-<title>Lele Pump — Token Launchpad di GIWA Sepolia</title>
+<title>Lele Pump — Token Launchpad on GIWA Sepolia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#F4F5F0; --bg2:#ECEEE6; --surface:#FFFFFF; --surface2:#F8F9F5;
-    --ink:#131713; --ink2:#3D453F; --muted:#6B756E; --line:#DEE2D8;
-    --green:#0E7A5F; --green-dark:#0A5E49; --green-soft:#E1F2EC;
-    --amber:#B45309; --amber-soft:#FEF3C7; --red:#B91C1C; --red-soft:#FEE2E2;
-    --dark:#0C1210; --radius:14px;
-    --shadow:0 1px 2px rgba(16,24,20,.06),0 8px 24px rgba(16,24,20,.06);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0A0E0C; --bg2:#0E1411; --surface:#131916; --surface2:#18201B;
-      --ink:#EAF0EB; --ink2:#C2CDC4; --muted:#8A968D; --line:#26302A;
-      --green:#2FBF9B; --green-dark:#2FBF9B; --green-soft:#14362B;
-      --amber:#FBBF24; --amber-soft:#2E2410; --red:#F87171; --red-soft:#331414;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
-    }
+    color-scheme:dark;
+    --bg:#06090A; --bg2:#0B100E; --surface:#0E1512; --surface2:#121B16;
+    --ink:#F2F7F3; --ink2:#C4D2C7; --muted:#8FA398; --line:rgba(190,230,205,.13);
+    --green:#2FE6A8; --green-dark:#25C98F; --green-soft:rgba(47,230,168,.10);
+    --lime:#C6F16D;
+    --amber:#FBBF24; --amber-soft:rgba(251,191,36,.10); --red:#FB7185; --red-soft:rgba(251,113,133,.10);
+    --dark:#0A100D; --radius:16px;
+    --shadow:0 24px 60px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  body{
+    margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -120px, rgba(47,230,168,.14), transparent 62%),
+      radial-gradient(760px 480px at -160px 340px, rgba(198,241,109,.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(47,230,168,.35)}
   a{color:var(--green);text-decoration:none}
-  a:hover{text-decoration:underline}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
   button,select,input:not([type="checkbox"],[type="radio"]),textarea{font-family:inherit;min-height:44px}
   button{cursor:pointer}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-  .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .topbar-inner{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
-  .live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18);flex:none}
-  .live-dot.off{background:#9CA3AF;box-shadow:none}
-  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink2);white-space:nowrap}
-  .pill strong{color:var(--ink)}
-  .pill.testnet{background:var(--amber-soft);border-color:transparent;color:var(--ink)}
+  :focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;word-break:break-all}
+
+  /* ---------- Top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(6,10,9,.78);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
+  .topbar-inner{display:flex;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 5px rgba(52,211,153,.16);flex:none}
+  .live-dot.off{background:#6B7280;box-shadow:none}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--ink2);white-space:nowrap}
+  .pill strong{color:var(--ink);font-family:"JetBrains Mono",monospace;font-size:12px}
+  .pill.testnet{background:var(--amber-soft);border-color:rgba(251,191,36,.35);color:#FDE68A}
   .spacer{flex:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 18px;border-radius:10px;border:1px solid transparent;transition:.15s;text-decoration:none!important;white-space:nowrap;min-height:44px;background:none;color:var(--ink)}
-  .btn-primary{background:var(--green);color:#fff}
-  .btn-primary:hover{background:var(--green-dark)}
-  @media (prefers-color-scheme: dark){.btn-primary{color:#06231B}}
-  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
-  .btn-danger{background:var(--red-soft);color:var(--red);border-color:transparent}
-  .btn-sm{min-height:38px;padding:0 14px;font-size:13.5px;border-radius:8px}
-  .btn[disabled]{opacity:.55;cursor:not-allowed}
-  .hero{padding:40px 0 24px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
-  .hero h1{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:14px 0 14px;font-weight:800}
-  @media(max-width:560px){.hero h1{font-size:32px}}
-  .hero h1 em{font-style:normal;color:var(--green)}
-  .hero p.lead{font-size:16.5px;color:var(--ink2);max-width:58ch;margin:0 0 22px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14.5px;padding:0 20px;border-radius:12px;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .15s;text-decoration:none!important;white-space:nowrap;min-height:46px;background:none;color:var(--ink);max-width:100%}
+  .btn-primary{background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A;box-shadow:0 10px 28px rgba(47,230,168,.22)}
+  .btn-primary:hover{background:linear-gradient(180deg,#5CF5C2,#2BD79B)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:rgba(255,255,255,.03);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:rgba(47,230,168,.55);color:var(--green)}
+  .btn-danger{background:var(--red-soft);color:var(--red)}
+  .btn-sm{min-height:40px;padding:0 15px;font-size:13.5px;border-radius:10px}
+  .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:72px 0 36px}
+  .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:start}
+  .hero .label{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(47,230,168,.35);border-radius:999px;background:var(--green-soft);color:var(--green)}
+  .hero h1{font-size:clamp(46px,7.2vw,84px);line-height:.98;letter-spacing:-.045em;margin:22px 0 20px;font-weight:800}
+  .hero h1 em{font-style:normal;background:linear-gradient(92deg,var(--green),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:17px;color:var(--ink2);max-width:60ch;margin:0 0 28px}
   .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:26px}
-  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--surface);padding:15px 17px}
-  .stat b{display:block;font-size:19px;letter-spacing:-.02em;font-family:"JetBrains Mono",monospace}
-  .stat span{font-size:12.5px;color:var(--muted);font-weight:600}
-  .hero-card{background:var(--dark);color:#EAF0EB;border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-  @media (prefers-color-scheme: dark){.hero-card{background:#101613;border:1px solid var(--line)}}
-  .hero-card h3{margin:0 0 4px;font-size:15px}
-  .hero-card p{margin:0;color:#A7B3AA;font-size:13.5px}
-  .mini-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+  .hero-ctas .btn{min-height:50px;padding:0 22px;font-size:15px;border-radius:13px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
+  .stat{background:rgba(14,21,18,.92);padding:18px}
+  .stat b{display:block;font-size:20px;letter-spacing:-.02em;font-family:"JetBrains Mono",monospace;color:var(--ink);word-break:break-all}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600}
+  .hero-card{background:linear-gradient(165deg,rgba(47,230,168,.10),rgba(255,255,255,.02) 46%),var(--surface);border:1px solid rgba(47,230,168,.22);color:var(--ink);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+  .hero-card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .hero-card p{margin:0;color:var(--muted);font-size:13.5px}
+  .mini-row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.5px}
   .mini-row:last-of-type{border-bottom:none}
-  .mini-row span{color:#A7B3AA}.mini-row b{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;text-align:right;word-break:break-all}
-  .mini-row a{color:#7DD3A8;font-family:"JetBrains Mono",monospace;font-size:12px}
-  section{padding:32px 0}
-  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  .sec-head h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
-  .sec-head p{margin:0;color:var(--muted);max-width:64ch;font-size:14.5px}
-  .label{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
-  .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
-  .panel h3{margin:0 0 4px;font-size:17px}
-  .panel>p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
-  label.f{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
-  label.f:first-of-type{margin-top:0}
-  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
-  input[type="text"],input[type="number"],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-size:14.5px}
-  textarea{resize:vertical;min-height:70px}
-  input:focus,textarea:focus,select:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+  .mini-row span{color:var(--muted)}
+  .mini-row b{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;text-align:right;word-break:break-all;min-width:0}
+  .mini-row a{color:var(--green);font-family:"JetBrains Mono",monospace;font-size:12px}
+
+  /* ---------- Sections & panels ---------- */
+  section{padding:52px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .sec-head h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.03em;margin:8px 0 10px;font-weight:800}
+  .sec-head p{margin:0;color:var(--muted);max-width:68ch;font-size:15px}
+  .label{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  .panel{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .panel h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+  .panel>p{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+  label.f{display:block;font-size:13px;font-weight:700;margin:18px 0 7px;color:var(--ink2)}
+  label.f:first-of-type{margin-top:6px}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+  input[type="text"],input[type="number"],textarea,select{width:100%;max-width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--ink);font-size:15px}
+  input::placeholder,textarea::placeholder{color:#64766A}
+  textarea{resize:vertical;min-height:76px}
+  input:focus,textarea:focus,select:focus{outline:2px solid rgba(47,230,168,.65);outline-offset:1px;border-color:transparent}
   input[type="range"]{width:100%;accent-color:var(--green);min-height:36px}
-  .kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  select option{background:var(--surface);color:var(--ink)}
+  .kv{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .kv:last-child{border-bottom:none}
-  .kv span{color:var(--muted)} .kv b{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;word-break:break-all}
-  .progress{height:10px;background:var(--bg2);border-radius:999px;overflow:hidden}
-  .progress i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+  .kv span{color:var(--muted)}
+  .kv b{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right;word-break:break-all;min-width:0;color:var(--ink)}
+  .progress{height:8px;background:rgba(255,255,255,.07);border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--lime));border-radius:999px;transition:width .35s}
+
+  /* ---------- Launch cards ---------- */
   .filters{display:flex;gap:8px;flex-wrap:wrap}
-  .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;padding:0 16px;font-weight:700;font-size:13.5px;min-height:40px}
-  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:620px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
-  .card-top{display:flex;gap:12px;align-items:center}
-  .avatar{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;flex:none}
-  .card h3{margin:0;font-size:16px;line-height:1.2}
-  .card h3 small{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;word-break:break-all}
-  .badge{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:5px 8px;border-radius:999px;white-space:nowrap}
-  .badge.live{background:var(--green-soft);color:var(--green)}
-  .badge.near{background:var(--amber-soft);color:var(--amber)}
-  .badge.grad{background:var(--ink);color:var(--bg)}
-  .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px}
-  .meta span{color:var(--muted);display:block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-  .meta b{font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all}
-  .prog-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}
-  .prog-head span{color:var(--muted);font-weight:600}
-  .create-grid,.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  @media(max-width:900px){.create-grid,.trade-grid{grid-template-columns:1fr}}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:480px){.row2{grid-template-columns:1fr}}
-  .preview-token{display:flex;gap:12px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:14px;flex-wrap:wrap}
-  pre.code{background:#0C1210;color:#D7E5DB;border-radius:12px;padding:16px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:12.3px;line-height:1.65;margin:12px 0 0;white-space:pre}
-  @media (prefers-color-scheme: dark){pre.code{background:#070A08;border:1px solid var(--line)}}
-  pre.code .k{color:#7DD3A8} pre.code .s{color:#FCD34D} pre.code .c{color:#7A8A7E}
-  @media(max-width:640px){pre.code{white-space:pre-wrap;overflow-wrap:anywhere}}
+  .chip{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 17px;font-weight:700;font-size:13.5px;min-height:42px;transition:.15s}
+  .chip:hover{border-color:rgba(47,230,168,.5);color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#0A0F0C;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 45%),var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;min-width:0;overflow-wrap:break-word;transition:border-color .18s,transform .18s}
+  .card:hover{border-color:rgba(47,230,168,.45);transform:translateY(-3px)}
+  .card-top{display:flex;gap:13px;align-items:center;min-width:0}
+  .avatar{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:16px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .card h3{margin:0;font-size:17px;line-height:1.2;letter-spacing:-.01em;min-width:0;overflow-wrap:anywhere}
+  .card h3 small{display:block;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px;word-break:break-all}
+  .badge{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;white-space:nowrap;flex:none}
+  .badge.live{background:var(--green-soft);color:var(--green);border:1px solid rgba(47,230,168,.3)}
+  .badge.near{background:var(--amber-soft);color:var(--amber);border:1px solid rgba(251,191,36,.35)}
+  .badge.grad{background:var(--ink);color:#0A0F0C}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px}
+  .meta span{color:var(--muted);display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+  .meta b{font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all;color:var(--ink2)}
+  .prog-head{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;flex-wrap:wrap}
+  .prog-head span{color:var(--muted);font-weight:600;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+  .skel{border-radius:20px;border:1px dashed var(--line);background:rgba(255,255,255,.02);min-height:200px;padding:22px;color:var(--muted);font-size:13.5px}
+
+  /* ---------- Create / trade layouts ---------- */
+  .create-grid,.trade-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .create-grid>*,.trade-grid>*,.hero-grid>*,.mission-grid>*,.row2>*{min-width:0}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .preview-token{display:flex;gap:13px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;flex-wrap:wrap}
+  .seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02);padding:4px;gap:4px}
+  .seg button{flex:1;border:none;border-radius:10px;background:transparent;font-weight:800;font-size:14px;color:var(--muted);min-height:46px;transition:.15s;padding:0 8px}
+  .seg button[aria-pressed="true"]{background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A}
+  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .quick button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 14px;font-weight:700;font-size:12.5px;min-height:36px}
+  .quick button:hover{border-color:rgba(47,230,168,.5);color:var(--green)}
+  .fee-seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .fee-seg button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink2);border-radius:999px;padding:0 20px;font-weight:800;font-size:14px;min-height:46px;transition:.15s}
+  .fee-seg button:hover{border-color:rgba(47,230,168,.5)}
+  .fee-seg button[aria-pressed="true"]{background:linear-gradient(180deg,#3DF0B4,#1FC98D);border-color:transparent;color:#04241A}
+  #execTradeBtn,#launchSubmitBtn{min-height:54px;font-size:16px;border-radius:14px}
+
+  /* ---------- Code / tabs ---------- */
+  pre.code{background:#050807;border:1px solid var(--line);color:#CFE3D6;border-radius:16px;padding:18px;overflow-x:auto;font-family:"JetBrains Mono",monospace;font-size:12.3px;line-height:1.7;margin:14px 0 0;white-space:pre}
+  pre.code .k{color:#5EEAD4} pre.code .s{color:#FCD34D} pre.code .c{color:#7A8A7E}
   .tabs{display:flex;gap:6px;flex-wrap:wrap}
-  .tab{border:1px solid var(--line);background:var(--surface);border-radius:9px 9px 0 0;border-bottom:none;padding:0 14px;font-weight:700;font-size:13.5px;color:var(--ink2);min-height:40px}
-  .tab[aria-selected="true"]{background:#0C1210;color:#fff;border-color:#0C1210}
-  @media (prefers-color-scheme: dark){.tab[aria-selected="true"]{background:#070A08;border-color:var(--line)}}
-  .tab-body{border:1px solid var(--line);border-radius:0 12px 12px 12px;background:var(--surface);padding:6px 18px 18px}
-  .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-  .seg button{flex:1;border:none;background:var(--surface);font-weight:800;font-size:14px;color:var(--muted)}
-  .seg button[aria-pressed="true"]{background:var(--green);color:#fff}
-  @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#06231B}}
-  .warn{border:1px solid var(--amber);background:var(--amber-soft);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:16px}
-  .warn b{display:block;margin-bottom:2px}
-  .warn code,.mono{font-family:"JetBrains Mono",monospace;font-size:12px;word-break:break-all}
-  .banner{border:1px solid var(--red);background:var(--red-soft);color:var(--ink);border-radius:12px;padding:14px 16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:16px 0 0}
-  .okbox{border:1px solid var(--green);background:var(--green-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-top:14px}
-  .errbox{border:1px solid var(--red);background:var(--red-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;margin-top:14px}
-  .log{background:var(--dark);color:#C9D4CB;border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;max-height:220px;overflow:auto;margin-top:14px;white-space:pre-wrap;word-break:break-all}
-  .log a{color:#7DD3A8}
-  @media (prefers-color-scheme: dark){.log{border:1px solid var(--line)}}
-  .mission{background:var(--dark);color:#EAF0EB;border-radius:20px;padding:28px}
-  @media (prefers-color-scheme: dark){.mission{background:#101613;border:1px solid var(--line)}}
-  .mission h2{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
-  .mission>p{color:#A7B3AA;margin:0 0 20px;max-width:64ch}
-  .mission-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
-  @media(max-width:860px){.mission-grid{grid-template-columns:1fr}}
-  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-  .checklist li{display:flex;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px 16px}
-  .check{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:1px}
-  .checklist b{display:block;font-size:14.5px}
-  .checklist span{font-size:13px;color:#A7B3AA;display:block}
-  .checklist a{color:#7DD3A8}
-  .x-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px}
-  .x-box h3{margin:0 0 8px;font-size:14px}
-  .x-box p{font-size:13.5px;color:#C9D4CB;margin:0 0 14px;white-space:pre-wrap}
-  footer{padding:28px 0 44px;border-top:1px solid var(--line);margin-top:10px}
-  footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
-  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:.3s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
-  .toast.show{transform:translate(-50%,0)}
-  .note{font-size:12.5px;color:var(--muted)}
-  .hidden{display:none!important}
+  .tab{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:12px 12px 0 0;border-bottom:none;padding:0 16px;font-weight:700;font-size:13.5px;color:var(--muted);min-height:44px}
+  .tab[aria-selected="true"]{background:#050807;color:var(--green)}
+  .tab-body{border:1px solid var(--line);border-radius:0 16px 16px 16px;background:var(--surface);padding:8px 20px 20px;min-width:0}
   .addr-table{width:100%;border-collapse:collapse;font-size:13px}
-  .addr-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .addr-table td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   .addr-table td:first-child{font-weight:700;white-space:nowrap;color:var(--ink2)}
   .addr-table td:nth-child(2){font-family:"JetBrains Mono",monospace;font-size:11.5px;word-break:break-all}
-  .skel{border-radius:16px;border:1px solid var(--line);background:var(--surface);min-height:190px;padding:18px;color:var(--muted);font-size:13.5px}
-  .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  /* Overflow guard: grid children + long mono strings must never widen the page */
-  .create-grid>*,.trade-grid>*,.hero-grid>*,.mission-grid>*,.row2>*{min-width:0}
-  .panel,.card,.hero-card,.mission{min-width:0;overflow-wrap:break-word}
-  input,select,textarea{max-width:100%}
-  .btn{max-width:100%}
-  .warn,.okbox,.errbox,.hint,.note{overflow-wrap:anywhere}
-  .kv b,.mini-row b{min-width:0}
-  .fee-seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-  .fee-seg button{border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:999px;padding:0 16px;font-weight:800;font-size:13.5px;min-height:42px}
-  .fee-seg button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-  @media (prefers-color-scheme: dark){.fee-seg button[aria-pressed="true"]{color:#06231B}}
-  .dark-input{width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font-size:14.5px}
-  .dark-input::placeholder{color:#8A968D}
-  .dark-label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px;color:#EAF0EB}
-  .dark-label:first-of-type{margin-top:0}
+
+  /* ---------- Notices / log ---------- */
+  .warn{border:1px solid rgba(251,191,36,.45);background:var(--amber-soft);color:var(--ink);border-radius:16px;padding:18px 20px;font-size:14px;margin-bottom:20px;overflow-wrap:anywhere}
+  .warn b{display:block;margin-bottom:4px;color:#FDE68A}
+  .warn code{font-family:"JetBrains Mono",monospace;font-size:12px;word-break:break-all}
+  .banner{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);color:var(--ink);border-radius:16px;padding:16px 18px;font-size:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:18px 0 0;overflow-wrap:anywhere}
+  .okbox{border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:16px;padding:16px 18px;font-size:13.5px;margin-top:16px;overflow-wrap:anywhere}
+  .errbox{border:1px solid rgba(251,113,133,.5);background:var(--red-soft);border-radius:16px;padding:16px 18px;font-size:13.5px;margin-top:16px;overflow-wrap:anywhere}
+  .log{background:#050807;border:1px solid var(--line);color:#B9CDBF;border-radius:16px;padding:16px 18px;font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.75;max-height:240px;overflow:auto;margin-top:16px;white-space:pre-wrap;word-break:break-all}
+  .log a{color:var(--green)}
+
+  /* ---------- Builder program ---------- */
+  .mission{background:linear-gradient(160deg,rgba(47,230,168,.09),transparent 45%),var(--surface);border:1px solid rgba(47,230,168,.2);color:var(--ink);border-radius:24px;padding:34px;box-shadow:var(--shadow);min-width:0;overflow-wrap:break-word}
+  .mission h2{margin:10px 0 10px;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.03em;line-height:1.15}
+  .mission>p{color:var(--muted);margin:0 0 26px;max-width:68ch;font-size:15px}
+  .mission-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:26px;align-items:start}
+  .checklist{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .checklist li{display:flex;gap:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .check{width:27px;height:27px;border-radius:50%;background:linear-gradient(180deg,#3DF0B4,#1FC98D);color:#04241A;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;margin-top:1px}
+  .checklist b{display:block;font-size:15px;margin-bottom:2px}
+  .checklist span{font-size:13.5px;color:var(--muted);display:block}
+  .checklist a{color:var(--green)}
+  .x-box{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+  .x-box h3{margin:0 0 6px;font-size:16px}
+  .x-box p{font-size:13.5px;color:var(--muted);margin:0 0 14px;white-space:pre-wrap}
+  .dark-input{width:100%;max-width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);color:var(--ink);font-size:14.5px}
+  .dark-input::placeholder{color:#64766A}
+  .dark-label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px;color:var(--ink2)}
+  .dark-label:first-of-type{margin-top:8px}
+
+  footer{padding:34px 0 52px;border-top:1px solid var(--line);margin-top:16px}
+  footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#0A0F0C;padding:14px 20px;border-radius:14px;font-weight:700;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+  .note{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+  .hidden{display:none!important}
+
+  /* ---------- Responsive ---------- */
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:900px){
+    .hero-grid,.create-grid,.trade-grid,.mission-grid{grid-template-columns:1fr}
+    .hero{padding:48px 0 28px}
+  }
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:640px){
-    .wrap{padding:0 14px}
-    .panel{padding:16px}
-    .mission{padding:20px 16px}
-    .hero{padding:28px 0 18px}
-    section{padding:24px 0}
+    .wrap{padding:0 16px}
+    section{padding:36px 0}
+    .panel{padding:20px 18px;border-radius:18px}
+    .mission{padding:24px 18px;border-radius:20px}
+    .hero-card{padding:22px 18px}
+    .grid{grid-template-columns:1fr}
     .btn{white-space:normal;text-align:center}
     .pill{white-space:normal}
-    .checklist li{padding:12px}
+    .topbar-inner .pill:nth-child(4){display:none}
+    .hero-ctas .btn{flex:1 1 46%}
+    .checklist li{padding:14px}
     .addr-table td:first-child{white-space:normal}
+    pre.code{white-space:pre-wrap;overflow-wrap:anywhere}
+    .tab-body{padding:8px 14px 16px}
+    .sec-head{margin-bottom:18px}
   }
-  .quick button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:0 12px;font-weight:700;font-size:12.5px;min-height:34px}
+  @media(max-width:480px){.row2{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
 </style>
 </head>
 <body>
@@ -202,9 +233,9 @@
   <div class="wrap topbar-inner">
     <span class="live-dot" id="netDot" aria-hidden="true"></span>
     <span class="pill"><strong>GIWA Sepolia</strong> · Chain 91342</span>
-    <span class="pill" id="blockPillWrap" title="Status block terbaru — klik untuk membaca ulang" style="cursor:pointer">Block <strong id="blockPill">…</strong></span>
+    <span class="pill" id="blockPillWrap" title="Latest block status — click to refresh" style="cursor:pointer">Block <strong id="blockPill">…</strong></span>
     <span class="pill">SDK <strong>@ammora-protocol/sdk 0.4.4</strong></span>
-    <span class="pill testnet">Testnet — bukan mainnet</span>
+    <span class="pill testnet">Testnet — not mainnet</span>
     <span class="spacer"></span>
     <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/sdk-quickstart" target="_blank" rel="noopener">Docs</a>
     <a class="btn btn-ghost btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener">Builder Program</a>
@@ -215,11 +246,11 @@
 
 <div class="wrap">
   <div class="banner hidden" id="wrongNetBanner" role="alert">
-    <div style="flex:1;min-width:220px"><b>Wallet kamu tidak di GIWA Sepolia.</b><br><span>Launch, trade, dan quote di halaman ini hanya valid di chain 91342.</span></div>
-    <button class="btn btn-primary btn-sm" type="button" id="switchBtn">Pindah ke GIWA Sepolia</button>
+    <div style="flex:1;min-width:220px"><b>Your wallet is not on GIWA Sepolia.</b><br><span>Launches, trades, and quotes on this page are only valid on chain 91342.</span></div>
+    <button class="btn btn-primary btn-sm" type="button" id="switchBtn">Switch to GIWA Sepolia</button>
   </div>
   <div class="banner hidden" id="noWalletBanner" role="note">
-    <div style="flex:1;min-width:220px"><b>Wallet EVM tidak terdeteksi di browser ini.</b><br><span>Data on-chain tetap bisa dibaca, tapi untuk connect, launch, dan trade kamu perlu wallet seperti MetaMask.</span></div>
+    <div style="flex:1;min-width:220px"><b>No EVM wallet detected in this browser.</b><br><span>On-chain data can still be read, but connecting, launching, and trading require a wallet such as MetaMask.</span></div>
     <a class="btn btn-primary btn-sm" href="https://metamask.io/download/" target="_blank" rel="noopener">Install MetaMask ↗</a>
   </div>
 </div>
@@ -229,41 +260,41 @@
     <div class="hero-grid">
       <div>
         <span class="label">Lele Pump · Ammora Builder Program · SDK v0.4.4 · ALC V4</span>
-        <h1>Lele Pump — launch &amp; trade token, <em>langsung on-chain.</em></h1>
-        <p class="lead">Launchpad memecoin kamu sendiri di testnet GIWA Sepolia, dibangun untuk <a href="https://ammora.org/builders" target="_blank" rel="noopener">Ammora Builder Program</a> dengan TypeScript SDK v0.4.4: pilih nama launchpad dan bagian fee trading pemilikmu, lalu launch &amp; trade langsung on-chain. Daftar launch dibaca dari event <span class="mono">LaunchCreated</span> di factory V4, quote diambil live dari kurva ALC, dan semua transaksi — launch, approve, buy, sell, migrate — ditandatangani wallet kamu sendiri. Testnet saja, bukan mainnet.</p>
+        <h1>Lele Pump<br>Launch &amp; trade tokens, <em>directly on-chain.</em></h1>
+        <p class="lead">Your own memecoin launchpad on the GIWA Sepolia testnet, built for the <a href="https://ammora.org/builders" target="_blank" rel="noopener">Ammora Builder Program</a> with TypeScript SDK v0.4.4: choose your launchpad name and your share of trading fees as the owner, then launch &amp; trade directly on-chain. The launch list is read from <span class="mono">LaunchCreated</span> events on the V4 factory, quotes are fetched live from the ALC curve, and every transaction — launch, approve, buy, sell, migrate — is signed by your own wallet. Testnet only, not mainnet.</p>
         <div class="hero-ctas">
-          <a href="#builder" class="btn btn-primary">Atur Nama &amp; Fee Pemilik</a>
+          <a href="#builder" class="btn btn-primary">Set Name &amp; Owner Fee</a>
           <a href="#create" class="btn btn-ghost">＋ Create Launch</a>
           <a href="#launches" class="btn btn-ghost">Explore Launches Live</a>
           <a href="#trade" class="btn btn-ghost">Trade ↓</a>
         </div>
-        <div class="stats" aria-label="Statistik live GIWA Sepolia">
-          <div class="stat"><b id="stBlock">…</b><span>Block terbaru (live RPC)</span></div>
-          <div class="stat"><b id="stConfigs">…</b><span>Config terdaftar di Registry</span></div>
-          <div class="stat"><b id="stLaunches">…</b><span>Launch ditemukan dari event factory</span></div>
-          <div class="stat"><b id="stFee">1,5%</b><span>Fee pemilik pilihanmu (preferensi)</span></div>
+        <div class="stats" aria-label="Live GIWA Sepolia statistics">
+          <div class="stat"><b id="stBlock">…</b><span>Latest block (live RPC)</span></div>
+          <div class="stat"><b id="stConfigs">…</b><span>Configs registered in the Registry</span></div>
+          <div class="stat"><b id="stLaunches">…</b><span>Launches found from factory events</span></div>
+          <div class="stat"><b id="stFee">1.5%</b><span>Your chosen owner fee (preference)</span></div>
         </div>
-        <p class="note" style="margin-top:10px" id="fetchNote">Menghubungi RPC <span class="mono">https://sepolia-rpc.giwa.io</span> …</p>
+        <p class="note" style="margin-top:10px" id="fetchNote">Contacting RPC <span class="mono">https://sepolia-rpc.giwa.io</span> …</p>
       </div>
-      <aside class="hero-card" aria-label="Wallet dan saldo">
-        <h3>Wallet kamu</h3>
-        <p id="walletStatus">Belum terhubung. Connect untuk melihat saldo live dan mulai bertransaksi di testnet.</p>
+      <aside class="hero-card" aria-label="Wallet and balances">
+        <h3>Your wallet</h3>
+        <p id="walletStatus">Not connected. Connect to see live balances and start transacting on testnet.</p>
         <div class="mini-row"><span>Address</span><b id="wAddr">—</b></div>
         <div class="mini-row"><span>Network</span><b id="wNet">—</b></div>
-        <div class="mini-row"><span>Saldo ETH (gas)</span><b id="wEth">—</b></div>
-        <div class="mini-row"><span>Saldo WETH (quote ALC)</span><b id="wWeth">—</b></div>
+        <div class="mini-row"><span>ETH balance (gas)</span><b id="wEth">—</b></div>
+        <div class="mini-row"><span>WETH balance (ALC quote)</span><b id="wWeth">—</b></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
           <button class="btn btn-primary btn-sm" type="button" id="walletBtn2">Connect Wallet</button>
-          <button class="btn btn-sm hidden" type="button" id="refreshBalBtn" style="background:#1E2A24;color:#fff;border:1px solid rgba(255,255,255,.15)">↻ Refresh saldo</button>
-          <a class="btn btn-sm hidden" id="wExplorer" href="#" target="_blank" rel="noopener" style="background:#1E2A24;color:#fff;border:1px solid rgba(255,255,255,.15)">Lihat di Explorer ↗</a>
+          <button class="btn btn-sm hidden" type="button" id="refreshBalBtn" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">↻ Refresh balances</button>
+          <a class="btn btn-sm hidden" id="wExplorer" href="#" target="_blank" rel="noopener" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">View on Explorer ↗</a>
         </div>
-        <div id="wrapBox" class="hidden" style="margin-top:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px">
+        <div id="wrapBox" class="hidden" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px">
           <b style="font-size:13.5px">Wrap / Unwrap WETH</b>
-          <p style="margin:4px 0 10px">Kurva ALC memakai WETH, bukan ETH native — keduanya saldo terpisah di GIWA.</p>
+          <p style="margin:4px 0 10px">The ALC curve uses WETH, not native ETH — they are separate balances on GIWA.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <input type="number" id="wrapAmt" value="0.01" min="0" step="0.001" style="flex:1;min-width:110px;background:#101613;color:#fff;border-color:rgba(255,255,255,.2)" aria-label="Jumlah wrap dalam ETH">
-            <button class="btn btn-sm" type="button" id="wrapBtn" style="background:#fff;color:#0C1210">Wrap ETH → WETH</button>
-            <button class="btn btn-sm" type="button" id="unwrapBtn" style="background:#1E2A24;color:#fff;border:1px solid rgba(255,255,255,.15)">Unwrap</button>
+            <input type="number" id="wrapAmt" value="0.01" min="0" step="0.001" style="flex:1;min-width:110px" aria-label="Wrap amount in ETH">
+            <button class="btn btn-sm" type="button" id="wrapBtn" style="background:var(--ink);color:#0A0F0C">Wrap ETH → WETH</button>
+            <button class="btn btn-sm" type="button" id="unwrapBtn" style="background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line)">Unwrap</button>
           </div>
         </div>
       </aside>
@@ -277,44 +308,44 @@
     <div class="sec-head">
       <div>
         <span class="label">Builder Program · ammora.org/builders</span>
-        <h2>Pilih nama launchpad &amp; fee pemilikmu</h2>
-        <p>Persis alur resmi Builder Program: pilih nama, tentukan tarif fee pemilik (<b>1%</b>, <b>1,5%</b>, <b>2%</b>, atau kustom), lalu bangun &amp; uji di testnet GIWA Sepolia (Chain ID 91342) dengan SDK v0.4.4. Builder yang disetujui bisa dipertimbangkan untuk sorotan X dari Ammora, misi follow di situs resmi, dan peluang hadiah kinerja dari aktivitas trading, token yang diluncurkan, dan pengguna aktif.</p>
+        <h2>Choose your launchpad name &amp; owner fee</h2>
+        <p>Exactly the official Builder Program flow: choose a name, set your owner fee rate (<b>1%</b>, <b>1.5%</b>, <b>2%</b>, or custom), then build &amp; test on the GIWA Sepolia testnet (Chain ID 91342) with SDK v0.4.4. Approved builders may be considered for an X spotlight from Ammora, follow-up missions on the official site, and performance reward opportunities based on trading activity, launched tokens, and active users.</p>
       </div>
     </div>
     <div class="create-grid">
       <div class="panel">
-        <h3>Nama &amp; fee pemilik</h3>
-        <p>Pilihan ini langsung mengisi draf aplikasi leaderboard dan prompt builder di bawah.</p>
-        <label class="f" for="lpName">Nama launchpad</label>
-        <input type="text" id="lpName" value="Lele Pump" maxlength="40" placeholder="Contoh: Lele Launchpad">
-        <label class="f" id="feeLabel">Fee pemilik (bagianmu dari fee trading)</label>
+        <h3>Name &amp; owner fee</h3>
+        <p>These choices instantly fill in the leaderboard application draft and the builder prompt below.</p>
+        <label class="f" for="lpName">Launchpad name</label>
+        <input type="text" id="lpName" value="Lele Pump" maxlength="40" placeholder="Example: Lele Launchpad">
+        <label class="f" id="feeLabel">Owner fee (your share of trading fees)</label>
         <div class="fee-seg" role="group" aria-labelledby="feeLabel" id="feeSeg">
           <button type="button" data-fee="1" aria-pressed="false">1%</button>
-          <button type="button" data-fee="1.5" aria-pressed="true">1,5%</button>
+          <button type="button" data-fee="1.5" aria-pressed="true">1.5%</button>
           <button type="button" data-fee="2" aria-pressed="false">2%</button>
-          <button type="button" data-fee="custom" aria-pressed="false">Kustom</button>
+          <button type="button" data-fee="custom" aria-pressed="false">Custom</button>
         </div>
         <div id="customFeeWrap" class="hidden">
-          <label class="f" for="customFee">Fee kustom (%)</label>
+          <label class="f" for="customFee">Custom fee (%)</label>
           <input type="number" id="customFee" value="2.5" min="0" max="10" step="0.1">
         </div>
-        <p class="hint" id="feeNote">Fee pilihan: <b>1,5%</b>. Ini preferensi pemilik — fee yang benar-benar berlaku ditentukan Config yang disetujui/direview (split Creator/Partner di dalam Config). Kalau fee pilihan tidak didukung Config, halaman menampilkan preset yang didukung dan kamu memilih ulang; tidak ada fee yang dipaksakan diam-diam.</p>
+        <p class="hint" id="feeNote">Chosen fee: <b>1.5%</b>. This is an owner preference — the fee that actually applies is determined by the approved/reviewed Config (the Creator/Partner split inside the Config). If the chosen fee is not supported by the Config, this page shows the supported presets and lets you choose again; no fee is ever forced silently.</p>
         <div id="feeSupport"></div>
-        <div class="kv"><span>Nama launchpad</span><b id="sumName">Lele Pump</b></div>
-        <div class="kv"><span>Fee pemilik pilihan</span><b id="sumFee">1,5%</b></div>
-        <div class="kv"><span>Network pengujian</span><b>GIWA Sepolia · 91342 (testnet)</b></div>
+        <div class="kv"><span>Launchpad name</span><b id="sumName">Lele Pump</b></div>
+        <div class="kv"><span>Chosen owner fee</span><b id="sumFee">1.5%</b></div>
+        <div class="kv"><span>Testing network</span><b>GIWA Sepolia · 91342 (testnet)</b></div>
         <div class="kv"><span>SDK</span><b>@ammora-protocol/sdk@0.4.4</b></div>
       </div>
       <div class="panel">
-        <h3>Prompt builder — salin satu prompt</h3>
-        <p>Alur resmi Builder Program: salin prompt ini ke asisten AI pilihanmu untuk menyempurnakan UI dan aturan launchpad, atau pakai sebagai ringkasan konfigurasi proyekmu.</p>
-        <pre class="code" id="builderPrompt" aria-label="Prompt builder Ammora"></pre>
+        <h3>Builder prompt — copy one prompt</h3>
+        <p>The official Builder Program flow: copy this prompt into your AI assistant of choice to refine the launchpad UI and rules, or use it as a summary of your project configuration.</p>
+        <pre class="code" id="builderPrompt" aria-label="Ammora builder prompt"></pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button class="btn btn-primary btn-sm" type="button" id="copyPromptBtn">Copy prompt</button>
-          <a class="btn btn-ghost btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener">Buka Builder Program ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Guide launchpad ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener">Open Builder Program ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Launchpad guide ↗</a>
         </div>
-        <p class="hint">Transaksi tetap di preview sampai kamu sendiri mengonfirmasi dan menandatangani di wallet. Halaman ini tidak connect wallet, submit, posting, atau membayar apa pun untukmu.</p>
+        <p class="hint">Transactions stay in preview until you confirm and sign them yourself in your wallet. This page does not connect a wallet, submit, post, or pay anything on your behalf.</p>
       </div>
     </div>
   </div>
@@ -326,21 +357,21 @@
     <div class="sec-head">
       <div>
         <span class="label">On-chain · Factory V4</span>
-        <h2>Launches — data asli dari chain</h2>
-        <p>Dibaca dari event <span class="mono">LaunchCreated</span> pada factory <span class="mono">0x3535…68fA</span>, lalu diperkaya dengan state kurva live (reserve, threshold graduation, status). Klik <b>Trade</b> untuk membuka kurvanya di panel bawah.</p>
+        <h2>Launches — real data from the chain</h2>
+        <p>Read from <span class="mono">LaunchCreated</span> events on the factory <span class="mono">0x3535…68fA</span>, then enriched with live curve state (reserves, graduation threshold, status). Click <b>Trade</b> to open its curve in the panel below.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <div class="filters" role="group" aria-label="Filter launches">
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">Semua</button>
+        <div class="filters" role="group" aria-label="Launch filters">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="chip" type="button" data-filter="live" aria-pressed="false">Bonding</button>
-          <button class="chip" type="button" data-filter="near" aria-pressed="false">Siap Migrasi</button>
+          <button class="chip" type="button" data-filter="near" aria-pressed="false">Ready to Migrate</button>
           <button class="chip" type="button" data-filter="grad" aria-pressed="false">Graduated</button>
-          <button class="chip" type="button" data-filter="mine" aria-pressed="false">Punyaku</button>
+          <button class="chip" type="button" data-filter="mine" aria-pressed="false">Mine</button>
         </div>
-        <button class="btn btn-ghost btn-sm" type="button" id="rescanBtn">↻ Scan ulang</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="rescanBtn">↻ Rescan</button>
       </div>
     </div>
-    <p class="note" id="scanStatus">Memindai event factory…</p>
+    <p class="note" id="scanStatus">Scanning factory events…</p>
     <div class="grid" id="launchGrid" style="margin-top:12px"></div>
     <p class="note" id="emptyNote" style="margin-top:14px"></p>
   </div>
@@ -352,43 +383,43 @@
     <div class="sec-head">
       <div>
         <span class="label">ALC Trading · Quote Live</span>
-        <h2>Trade di Bonding Curve</h2>
-        <p id="tradeIntro">Pilih launch dari daftar di atas. Quote dihitung kontrak kurva secara live lewat <span class="mono">quoteExactInput</span> — bukan simulasi lokal.</p>
+        <h2>Trade on the Bonding Curve</h2>
+        <p id="tradeIntro">Pick a launch from the list above. Quotes are calculated live by the curve contract via <span class="mono">quoteExactInput</span> — not a local simulation.</p>
       </div>
     </div>
     <div class="trade-grid">
       <div class="panel">
-        <h3 id="tTitle">Belum ada launch dipilih</h3>
-        <p id="tSub">Kurva: —</p>
-        <svg id="quoteSvg" viewBox="0 0 560 240" width="100%" style="display:block;margin-top:8px" role="img" aria-label="Grafik harga rata-rata dari quote live kurva">
+        <h3 id="tTitle">No launch selected yet</h3>
+        <p id="tSub">Curve: —</p>
+        <svg id="quoteSvg" viewBox="0 0 560 240" width="100%" style="display:block;margin-top:8px" role="img" aria-label="Average price chart from live curve quotes">
           <g font-family="JetBrains Mono, monospace" font-size="10" fill="var(--muted)">
             <line x1="44" y1="200" x2="544" y2="200" stroke="var(--line)"/><line x1="44" y1="12" x2="44" y2="200" stroke="var(--line)"/>
             <line x1="44" y1="153" x2="544" y2="153" stroke="var(--line)" stroke-dasharray="3 5"/><line x1="44" y1="106" x2="544" y2="106" stroke="var(--line)" stroke-dasharray="3 5"/><line x1="44" y1="59" x2="544" y2="59" stroke="var(--line)" stroke-dasharray="3 5"/>
-            <text x="2" y="110">harga</text><text x="440" y="222">WETH masuk →</text>
+            <text x="2" y="110">price</text><text x="440" y="222">WETH in →</text>
           </g>
           <path id="qArea" fill="var(--green)" opacity=".12" d=""/>
           <path id="qPath" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round" d=""/>
           <circle id="qDot" r="6" fill="var(--surface)" stroke="var(--green)" stroke-width="3" style="display:none"/>
         </svg>
-        <p class="hint" id="chartNote">Grafik ini digambar dari 8 quote live ke kontrak kurva untuk ukuran beli berbeda.</p>
+        <p class="hint" id="chartNote">This chart is drawn from 8 live quotes to the curve contract at different buy sizes.</p>
         <div class="progress" aria-hidden="true" style="margin-top:12px"><i id="tProg" style="width:0%"></i></div>
-        <div class="kv"><span>Progress graduation (quote reserve)</span><b id="tProgTxt">—</b></div>
+        <div class="kv"><span>Graduation progress (quote reserve)</span><b id="tProgTxt">—</b></div>
         <div class="kv"><span>Quote reserve</span><b id="tQRes">—</b></div>
-        <div class="kv"><span>Threshold migrasi (quote)</span><b id="tThresh">—</b></div>
-        <div class="kv"><span>Fee kurva saat ini</span><b id="tFee">—</b></div>
-        <div class="kv"><span>Status kurva</span><b id="tStatus">—</b></div>
-        <div class="kv"><span>Canonical pool (setelah migrasi)</span><b id="tPool">—</b></div>
-        <button class="btn btn-ghost hidden" type="button" id="migrateBtn" style="width:100%;margin-top:12px">Graduate / Migrate ke ARL →</button>
-        <p class="hint hidden" id="migrateHint">Threshold tercapai. Migrasi adalah transaksi terpisah (<span class="mono">migrate()</span> di kurva) dan bisa dipanggil wallet mana pun yang punya gas.</p>
+        <div class="kv"><span>Migration threshold (quote)</span><b id="tThresh">—</b></div>
+        <div class="kv"><span>Current curve fee</span><b id="tFee">—</b></div>
+        <div class="kv"><span>Curve status</span><b id="tStatus">—</b></div>
+        <div class="kv"><span>Canonical pool (after migration)</span><b id="tPool">—</b></div>
+        <button class="btn btn-ghost hidden" type="button" id="migrateBtn" style="width:100%;margin-top:12px">Graduate / Migrate to ARL →</button>
+        <p class="hint hidden" id="migrateHint">Threshold reached. Migration is a separate transaction (<span class="mono">migrate()</span> on the curve) and can be called by any wallet that has gas.</p>
       </div>
       <div class="panel">
         <h3>Buy / Sell</h3>
-        <p>Eksekusi mengikuti pola SDK: quote live → cek allowance → approve bila perlu → <span class="mono">swapExactInput</span> ditandatangani wallet kamu.</p>
-        <div class="seg" role="group" aria-label="Arah trade" style="margin-top:10px">
+        <p>Execution follows the SDK pattern: live quote → check allowance → approve if needed → <span class="mono">swapExactInput</span> signed by your wallet.</p>
+        <div class="seg" role="group" aria-label="Trade direction" style="margin-top:10px">
           <button type="button" id="dirBuy" aria-pressed="true">Buy (WETH → Token)</button>
           <button type="button" id="dirSell" aria-pressed="false">Sell (Token → WETH)</button>
         </div>
-        <label class="f" for="tradeAmt" id="tradeAmtLabel">Jumlah WETH yang dibelanjakan</label>
+        <label class="f" for="tradeAmt" id="tradeAmtLabel">Amount of WETH to spend</label>
         <input type="number" id="tradeAmt" value="0.001" min="0" step="0.0005">
         <div class="quick" id="tradeQuick">
           <button type="button" data-amt="0.001">0.001</button>
@@ -398,15 +429,15 @@
         </div>
         <label class="f" for="slipSel">Slippage tolerance</label>
         <select id="slipSel"><option value="50">0.5%</option><option value="100" selected>1%</option><option value="200">2%</option><option value="500">5%</option></select>
-        <div class="kv" style="margin-top:10px"><span>Saldo token-in kamu</span><b id="qBal">—</b></div>
-        <div class="kv"><span>Estimasi diterima (quote live)</span><b id="qOut">—</b></div>
-        <div class="kv"><span>Fee (termasuk di quote)</span><b id="qFee">—</b></div>
-        <div class="kv"><span>Minimum diterima (setelah slippage)</span><b id="qMin">—</b></div>
-        <div class="kv"><span>Allowance ke kurva</span><b id="qAllow">—</b></div>
-        <p class="hint" id="quoteNote">Pilih launch dulu untuk mengambil quote.</p>
-        <div id="tradePlan" class="hidden" style="border:1px solid var(--green);background:var(--green-soft);border-radius:12px;padding:14px 16px;margin-top:12px;font-size:13.5px"></div>
-        <button class="btn btn-primary" type="button" id="execTradeBtn" style="width:100%;margin-top:12px" disabled>Connect wallet dulu</button>
-        <button class="btn btn-ghost hidden" type="button" id="cancelTradePlanBtn" style="width:100%;margin-top:8px">Batalkan preview</button>
+        <div class="kv" style="margin-top:10px"><span>Your token-in balance</span><b id="qBal">—</b></div>
+        <div class="kv"><span>Estimated received (live quote)</span><b id="qOut">—</b></div>
+        <div class="kv"><span>Fee (included in the quote)</span><b id="qFee">—</b></div>
+        <div class="kv"><span>Minimum received (after slippage)</span><b id="qMin">—</b></div>
+        <div class="kv"><span>Allowance to the curve</span><b id="qAllow">—</b></div>
+        <p class="hint" id="quoteNote">Select a launch first to fetch a quote.</p>
+        <div id="tradePlan" class="hidden" style="border:1px solid rgba(47,230,168,.45);background:var(--green-soft);border-radius:16px;padding:16px 18px;margin-top:14px;font-size:13.5px"></div>
+        <button class="btn btn-primary" type="button" id="execTradeBtn" style="width:100%;margin-top:12px" disabled>Connect your wallet first</button>
+        <button class="btn btn-ghost hidden" type="button" id="cancelTradePlanBtn" style="width:100%;margin-top:8px">Cancel preview</button>
         <div class="log hidden" id="txLog" aria-live="polite"></div>
       </div>
     </div>
@@ -419,56 +450,56 @@
     <div class="sec-head">
       <div>
         <span class="label">Launchpad Builder · Factory V4</span>
-        <h2>Create a Launch — transaksi asli</h2>
-        <p>Form ini memanggil <span class="mono">createLaunch(name, symbol, metadataURI, configId)</span> di factory Ammora. Tidak ada Config bawaan: kamu wajib memasukkan sendiri <b>Config ID + hash</b> dari policy yang sudah kamu review, lalu lolos <b>graduation-readiness gate</b> live sebelum tombol launch aktif. Simulasi (<span class="mono">eth_call</span>) hanya berjalan setelah gate lolos.</p>
+        <h2>Create a Launch — a real transaction</h2>
+        <p>This form calls <span class="mono">createLaunch(name, symbol, metadataURI, configId)</span> on the Ammora factory. There is no default Config: you must enter your own <b>Config ID + hash</b> from a policy you have already reviewed, then pass the live <b>graduation-readiness gate</b> before the launch button activates. Simulation (<span class="mono">eth_call</span>) only runs after the gate passes.</p>
       </div>
     </div>
-    <div class="warn" role="note"><b>Peringatan readiness resmi (docs Ammora): jangan pakai Config 6 untuk launch baru — dan tidak ada Config pengganti otomatis.</b>
-    Identitas terblokir: GIWA Sepolia <span class="mono">91342</span> / Registry <span class="mono">0x6d043014972b87406C4757a5f2d655A24e0b0aF9</span> / Config <span class="mono">6</span> / hash <span class="mono">0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667</span>. Policy itu bisa menjual habis base inventory dan menggagalkan migrasi. Pemblokiran ditegakkan di picker, di verifikasi live, <i>dan</i> di jalur Create tepat sebelum tanda tangan — bukan cuma teks. Config #10 hanyalah observasi tes historis, <b>bukan</b> default dan bukan pengganti otomatis: halaman ini tidak mengisinya untukmu.</div>
+    <div class="warn" role="note"><b>Official readiness warning (Ammora docs): do not use Config 6 for new launches — and there is no automatic replacement Config.</b>
+    Blocked identity: GIWA Sepolia <span class="mono">91342</span> / Registry <span class="mono">0x6d043014972b87406C4757a5f2d655A24e0b0aF9</span> / Config <span class="mono">6</span> / hash <span class="mono">0x6048908774397e0691bb0e19f72dabb790eb0d892d6081d3622b39e7f738e667</span>. That policy can sell out the base inventory and make migration fail. The block is enforced in the picker, in live verification, <i>and</i> in the Create path right before signing — not just as text. Config #10 is only a historical test observation, <b>not</b> a default and not an automatic replacement: this page does not fill it in for you.</div>
     <div class="create-grid">
       <form class="panel" id="createForm">
-        <h3>Konfigurasi token</h3>
-        <p>Nama, symbol, dan deskripsi dikemas jadi metadataURI <span class="mono">data:application/json</span> — pola yang sama seperti launch nyata di factory ini.</p>
-        <label class="f" for="fName">Nama token</label>
+        <h3>Token configuration</h3>
+        <p>Name, symbol, and description are packaged into a <span class="mono">data:application/json</span> metadataURI — the same pattern as real launches on this factory.</p>
+        <label class="f" for="fName">Token name</label>
         <input type="text" id="fName" value="Lele Coin" maxlength="32" required>
         <div class="row2">
           <div><label class="f" for="fSymbol">Symbol</label><input type="text" id="fSymbol" value="LELE" maxlength="10" required style="text-transform:uppercase"></div>
-          <div><label class="f" for="fDecimalsNote">Decimals &amp; supply</label><input type="text" id="fDecimalsNote" value="Ditentukan Config" disabled></div>
+          <div><label class="f" for="fDecimalsNote">Decimals &amp; supply</label><input type="text" id="fDecimalsNote" value="Set by the Config" disabled></div>
         </div>
-        <label class="f" for="fDesc">Deskripsi</label>
-        <textarea id="fDesc">Token komunitas yang diluncurkan lewat Lele Pump di GIWA Sepolia.</textarea>
-        <label class="f" for="fConfig">Config ID di Registry ALC — wajib diisi dari policy yang kamu review</label>
-        <input type="number" id="fConfig" value="" min="1" step="1" placeholder="Belum dipilih — masukkan Config ID hasil review kamu">
-        <label class="f" for="fConfigHash">Config hash yang diharapkan (dari policy yang sama)</label>
-        <input type="text" id="fConfigHash" value="" spellcheck="false" placeholder="0x… (hash immutable Config dari policy yang kamu review)">
-        <p class="hint">Pasangan ID + hash inilah identitas yang dikualifikasi — persis model docs: <i>approved Config</i> adalah ID/hash yang dipilih policy wallet/aplikasimu sendiri, bukan allowlist Ammora dan bukan saran halaman ini. Tanpa hash yang cocok dengan Registry, statusnya <b>UNQUALIFIED</b> dan Create tetap terkunci.</p>
-        <div class="quick" aria-label="Contoh Config untuk diamati">
-          <span class="note" style="align-self:center">Amati saja (tetap wajib kualifikasi sendiri):</span>
-          <button type="button" data-cfg="67">Config #67 (dipakai launch live)</button>
-          <button type="button" data-cfg="76">Config #76 (dipakai launch live)</button>
+        <label class="f" for="fDesc">Description</label>
+        <textarea id="fDesc">A community token launched through Lele Pump on GIWA Sepolia.</textarea>
+        <label class="f" for="fConfig">Config ID in the ALC Registry — must come from a policy you reviewed</label>
+        <input type="number" id="fConfig" value="" min="1" step="1" placeholder="Not selected yet — enter the Config ID you reviewed">
+        <label class="f" for="fConfigHash">Expected Config hash (from the same policy)</label>
+        <input type="text" id="fConfigHash" value="" spellcheck="false" placeholder="0x… (immutable Config hash from the policy you reviewed)">
+        <p class="hint">This ID + hash pair is the identity being qualified — exactly the docs model: an <i>approved Config</i> is the ID/hash chosen by your own wallet/application policy, not an Ammora allowlist and not a suggestion from this page. Without a hash that matches the Registry, the status is <b>UNQUALIFIED</b> and Create stays locked.</p>
+        <div class="quick" aria-label="Example Configs to inspect">
+          <span class="note" style="align-self:center">Inspect only (you must still qualify it yourself):</span>
+          <button type="button" data-cfg="67">Config #67 (used by a live launch)</button>
+          <button type="button" data-cfg="76">Config #76 (used by a live launch)</button>
         </div>
-        <p class="hint">Fee pemilik pilihanmu di bagian Builder Program (<b id="createFeeEcho">1,5%</b>) hanya berlaku kalau Config yang kamu kualifikasi memang mendukung split itu — periksa split Creator/Partner di Config sebelum launch. Decimals, total supply, kurva, threshold, dan fee split tokenmu diwarisi dari Config yang dipilih — persis model Ammora: satu Config dipakai ulang untuk banyak token. Tombol amati di atas hanya mengisi ID untuk diperiksa gate; tidak pernah mengisi hash dan tidak pernah meloloskan Config apa pun secara otomatis.</p>
-        <button class="btn btn-ghost" type="button" id="verifyCfgBtn" style="width:100%;margin-top:10px">1 · Verifikasi Config + Graduation-Readiness Gate (live)</button>
+        <p class="hint">Your chosen owner fee in the Builder Program section (<b id="createFeeEcho">1.5%</b>) only applies if the Config you qualify actually supports that split — check the Creator/Partner split in the Config before launching. Your token decimals, total supply, curve, threshold, and fee split are inherited from the selected Config — exactly the Ammora model: one Config is reused for many tokens. The inspect buttons above only fill in the ID for the gate to check; they never fill in the hash and never qualify any Config automatically.</p>
+        <button class="btn btn-ghost" type="button" id="verifyCfgBtn" style="width:100%;margin-top:10px">1 · Verify Config + Graduation-Readiness Gate (live)</button>
         <div id="cfgResult"></div>
         <div id="readinessBox"></div>
-        <button class="btn btn-ghost" type="button" id="simBtn" style="width:100%;margin-top:10px" disabled>2 · Simulasi launch (eth_call) — terkunci sampai gate lolos</button>
+        <button class="btn btn-ghost" type="button" id="simBtn" style="width:100%;margin-top:10px" disabled>2 · Simulate launch (eth_call) — locked until the gate passes</button>
         <div id="simResult"></div>
-        <button class="btn btn-primary" type="submit" id="launchSubmitBtn" style="width:100%;margin-top:14px" disabled>3 · Launch terkunci — pilih &amp; kualifikasi Config dulu</button>
-        <p class="hint">Tombol launch hanya aktif setelah gate menyatakan <b>QUALIFIED</b> pada snapshot chain yang sama, dan identitas + invariant diperiksa ulang tepat sebelum wallet diminta menandatangani. Launch yang lolos mengirim transaksi ke factory <span class="mono">0x35353a2D…ab68fA</span> dengan value 0 ETH (mengirim ETH justru revert). Gas testnet tetap berlaku.</p>
+        <button class="btn btn-primary" type="submit" id="launchSubmitBtn" style="width:100%;margin-top:14px" disabled>3 · Launch locked — select &amp; qualify a Config first</button>
+        <p class="hint">The launch button only activates after the gate reports <b>QUALIFIED</b> on the same chain snapshot, and the identity + invariants are re-checked right before the wallet is asked to sign. A passing launch sends a transaction to the factory <span class="mono">0x35353a2D…ab68fA</span> with a value of 0 ETH (sending ETH would revert). Testnet gas still applies.</p>
       </form>
       <div class="panel">
-        <h3>Preview &amp; pola SDK</h3>
-        <p>Preview token dari form + pola kode resmi untuk alur yang sama lewat SDK.</p>
+        <h3>Preview &amp; SDK pattern</h3>
+        <p>A token preview from the form + the official code pattern for the same flow via the SDK.</p>
         <div class="preview-token">
           <div class="avatar" id="pvAvatar" style="background:#0E7A5F">LE</div>
-          <div style="min-width:0"><b id="pvName">Lele Coin</b><div class="mono" style="font-size:11.5px;color:var(--muted)" id="pvMeta">$LELE · Config belum dipilih · GIWA Sepolia</div></div>
+          <div style="min-width:0"><b id="pvName">Lele Coin</b><div class="mono" style="font-size:11.5px;color:var(--muted)" id="pvMeta">$LELE · No Config selected yet · GIWA Sepolia</div></div>
           <span class="badge live" style="margin-left:auto">Draft</span>
         </div>
         <div class="kv"><span>Metadata URI</span><b id="pvUri">—</b></div>
-        <pre class="code" id="sdkPreview" aria-label="Kode SDK untuk launch ini"></pre>
+        <pre class="code" id="sdkPreview" aria-label="SDK code for this launch"></pre>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-ghost btn-sm" type="button" id="copyPlanBtn">Copy kode</button>
-          <a class="btn btn-ghost btn-sm" href="https://www.npmjs.com/package/@ammora-protocol/sdk" target="_blank" rel="noopener">Paket di npm ↗</a>
+          <button class="btn btn-ghost btn-sm" type="button" id="copyPlanBtn">Copy code</button>
+          <a class="btn btn-ghost btn-sm" href="https://www.npmjs.com/package/@ammora-protocol/sdk" target="_blank" rel="noopener">Package on npm ↗</a>
           <a class="btn btn-ghost btn-sm" href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Guide: Build a launchpad ↗</a>
         </div>
         <div id="launchResult"></div>
@@ -482,20 +513,20 @@
   <div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Developers · SDK 0.4.4</span>
-      <h2>Deployment auto-route &amp; integrasi SDK</h2>
-      <p>Alamat di bawah adalah <span class="mono">giwaSepoliaAutoRouteDeployment</span> dari katalog deployment ter-pin <span class="mono">@ammora-protocol/sdk@0.4.4</span> (slot <span class="mono">v4-auto-route-20260917</span>, start block 36220000) — terverifikasi dari paket resmi v0.4.4 dan sama dengan deployment yang dipakai halaman ini untuk semua panggilan live di GIWA Sepolia 91342.</p>
+      <h2>Auto-route deployment &amp; SDK integration</h2>
+      <p>The addresses below are the <span class="mono">giwaSepoliaAutoRouteDeployment</span> from the pinned deployment catalog of <span class="mono">@ammora-protocol/sdk@0.4.4</span> (slot <span class="mono">v4-auto-route-20260917</span>, start block 36220000) — verified from the official v0.4.4 package and identical to the deployment this page uses for all live calls on GIWA Sepolia 91342.</p>
     </div></div>
     <div class="create-grid">
       <div class="panel">
-        <h3>Alamat kontrak (GIWA Sepolia)</h3>
-        <p>Klik alamat untuk membukanya di explorer.</p>
+        <h3>Contract addresses (GIWA Sepolia)</h3>
+        <p>Click an address to open it in the explorer.</p>
         <table class="addr-table" id="addrTable"></table>
-        <div class="kv" style="margin-top:8px"><span>Verifikasi live — kode di factory</span><b id="vFactory">…</b></div>
-        <div class="kv"><span>Verifikasi live — Config #6</span><b id="vCfg6">…</b></div>
-        <div class="kv"><span>Graduation gate — Create</span><b id="vGate">Terkunci: belum ada Config yang dikualifikasi eksplisit</b></div>
+        <div class="kv" style="margin-top:8px"><span>Live verification — code at the factory</span><b id="vFactory">…</b></div>
+        <div class="kv"><span>Live verification — Config #6</span><b id="vCfg6">…</b></div>
+        <div class="kv"><span>Graduation gate — Create</span><b id="vGate">Locked: no Config has been explicitly qualified yet</b></div>
       </div>
       <div>
-        <div class="tabs" role="tablist" aria-label="Contoh kode SDK">
+        <div class="tabs" role="tablist" aria-label="SDK code examples">
           <button class="tab" role="tab" aria-selected="true" data-tab="t1" type="button">1 · Deployment</button>
           <button class="tab" role="tab" aria-selected="false" data-tab="t2" type="button">2 · Quote &amp; Trade (ALCClient)</button>
           <button class="tab" role="tab" aria-selected="false" data-tab="t3" type="button">3 · Launch</button>
@@ -515,8 +546,8 @@
           </div>
           <div data-pane="t2" class="hidden">
             <pre class="code"><span class="k">import</span> { ALCClient } <span class="k">from</span> <span class="s">"@ammora-protocol/sdk"</span>;
-<span class="c">// Di browser: sign lewat WalletClient wallet yang terhubung.</span>
-<span class="c">// Connected client membaca state live &amp; mengikat quote ke state itu.</span>
+<span class="c">// In the browser: sign via the connected wallet WalletClient.</span>
+<span class="c">// The connected client reads live state &amp; binds the quote to that state.</span>
 <span class="k">const</span> alc = <span class="k">new</span> ALCClient(publicClient, curveAddress, registry);
 <span class="k">const</span> state = <span class="k">await</span> alc.getState();
 <span class="k">const</span> plan = <span class="k">await</span> alc.planSwapExactInput({
@@ -524,21 +555,21 @@
   slippageBps: <span class="s">100</span>, recipient: account,
   deadline: BigInt(Math.floor(Date.now()/<span class="s">1000</span>) + <span class="s">600</span>),
 });
-<span class="c">// plan.approvalRequirement → approve dulu bila perlu,</span>
+<span class="c">// plan.approvalRequirement → approve first if needed,</span>
 <span class="c">// lalu walletClient.sendTransaction(plan.transaction)</span></pre>
           </div>
           <div data-pane="t3" class="hidden">
-            <pre class="code"><span class="c">// Launch = satu panggilan factory V4 (payable, value 0):</span>
+            <pre class="code"><span class="c">// Launch = one V4 factory call (payable, value 0):</span>
 <span class="c">// createLaunch(name, symbol, metadataURI, configId)</span>
-<span class="c">// → mengembalikan (token, curve); event LaunchCreated</span>
-<span class="c">//   adalah identitas final dari receipt.</span>
+<span class="c">// → returns (token, curve); the LaunchCreated event</span>
+<span class="c">//   is the final identity from the receipt.</span>
 <span class="c">//</span>
-<span class="c">// Lewat ALCClient, pola resminya:</span>
-<span class="c">// 1) getConfig(configId) — verifikasi enabled + hash,</span>
-<span class="c">//    JANGAN pakai Config 6 (hash 0x60489087…e667).</span>
+<span class="c">// Via ALCClient, the official pattern is:</span>
+<span class="c">// 1) getConfig(configId) — verify enabled + hash,</span>
+<span class="c">//    DO NOT use Config 6 (hash 0x60489087…e667).</span>
 <span class="c">// 2) planLaunchWithTokenConfig({ factory, name, symbol,</span>
 <span class="c">//    metadataURI, creatorMetadataURI, configId, tokenDecimals })</span>
-<span class="c">// 3) Wallet sign &amp; submit; simpan hash, rekonsiliasi receipt.</span></pre>
+<span class="c">// 3) Wallet signs &amp; submits; save the hash, reconcile the receipt.</span></pre>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
             <a class="btn btn-primary btn-sm" href="https://docs.ammora.org/guides/sdk-quickstart" target="_blank" rel="noopener">SDK Quickstart ↗</a>
@@ -556,13 +587,13 @@
   <div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Developers · Local Setup</span>
-      <h2>Setup lokal &amp; walkthrough testnet</h2>
-      <p>Lele Pump dibangun di atas Ammora TypeScript SDK versi ter-pin persis <span class="mono">0.4.4</span> dan katalog deployment ter-pin-nya (<span class="mono">giwaSepoliaAutoRouteDeployment</span>) untuk GIWA Sepolia, chain ID 91342. Ikuti <a href="https://docs.ammora.org/#launchpad-builder" target="_blank" rel="noopener">docs.ammora.org/#launchpad-builder</a>.</p>
+      <h2>Local setup &amp; testnet walkthrough</h2>
+      <p>Lele Pump is built on the Ammora TypeScript SDK pinned to exactly version <span class="mono">0.4.4</span> and its pinned deployment catalog (<span class="mono">giwaSepoliaAutoRouteDeployment</span>) for GIWA Sepolia, chain ID 91342. Follow <a href="https://docs.ammora.org/#launchpad-builder" target="_blank" rel="noopener">docs.ammora.org/#launchpad-builder</a>.</p>
     </div></div>
     <div class="create-grid">
       <div class="panel">
-        <h3>Setup lokal</h3>
-        <p>Node.js 18+ dan wallet EVM (mis. MetaMask) diperlukan.</p>
+        <h3>Local setup</h3>
+        <p>Node.js 18+ and an EVM wallet (e.g. MetaMask) are required.</p>
         <pre class="code">mkdir lele-pump &amp;&amp; cd lele-pump
 npm init -y
 npm install --save-exact @ammora-protocol/sdk@0.4.4
@@ -571,21 +602,21 @@ npm install viem</pre>
         <div class="kv"><span>RPC</span><b>https://sepolia-rpc.giwa.io</b></div>
         <div class="kv"><span>Explorer</span><b>https://sepolia-explorer.giwa.io</b></div>
         <div class="kv"><span>Project preferences</span><b>{"name":"Lele Pump","preferredOwnerFeePercent":1.5}</b></div>
-        <p class="hint">Jangan commit private key / seed phrase. Di browser, semua transaksi ditandatangani wallet yang terhubung; aplikasi hanya menyiapkan quote dan rencana transaksi.</p>
-        <button class="btn btn-ghost btn-sm" type="button" id="copyInstallBtn">Copy perintah install</button>
+        <p class="hint">Never commit a private key / seed phrase. In the browser, every transaction is signed by the connected wallet; the app only prepares quotes and transaction plans.</p>
+        <button class="btn btn-ghost btn-sm" type="button" id="copyInstallBtn">Copy install command</button>
       </div>
       <div class="panel">
         <h3>Walkthrough testnet</h3>
-        <p>Semua langkah di testnet — token tidak bernilai uang asli.</p>
+        <p>Every step is on testnet — the tokens have no real-money value.</p>
         <ol style="margin:8px 0 0;padding-left:20px;font-size:14px;line-height:1.9">
-          <li>Ambil test ETH dari <a href="https://faucet.giwa.io" target="_blank" rel="noopener">faucet GIWA</a> untuk gas.</li>
-          <li>Connect wallet dan pindah ke GIWA Sepolia (91342).</li>
-          <li>Wrap sebagian ETH menjadi WETH (quote kurva ALC memakai WETH).</li>
-          <li>Pilih nama <b>Lele Pump</b> dan fee pemilik <b>1,5%</b> — preset yang didukung: 1%, 1,5%, 2%.</li>
-          <li>Di Create: masukkan Config ID + hash dari policy yang kamu review, loloskan graduation gate, simulasi, tinjau rencana transaksi + estimasi fee, baru konfirmasi tanda tangan.</li>
-          <li>Di Trade: pilih launch, ambil quote live, tinjau preview (jumlah masuk/keluar, fee, minimum diterima, langkah approve bila perlu), lalu konfirmasi buy/sell.</li>
-          <li>Pantau progress graduation; saat threshold tercapai, tinjau lalu konfirmasi migrasi ke canonical pool.</li>
-          <li>Verifikasi setiap hash transaksi di explorer sebelum lanjut.</li>
+          <li>Get test ETH from the <a href="https://faucet.giwa.io" target="_blank" rel="noopener">faucet GIWA</a> for gas.</li>
+          <li>Connect your wallet and switch to GIWA Sepolia (91342).</li>
+          <li>Wrap some ETH into WETH (ALC curve quotes use WETH).</li>
+          <li>Choose the name <b>Lele Pump</b> and an owner fee of <b>1.5%</b> — supported presets: 1%, 1.5%, 2%.</li>
+          <li>In Create: enter the Config ID + hash from a policy you reviewed, pass the graduation gate, simulate, review the transaction plan + estimated fees, then confirm signing.</li>
+          <li>In Trade: select a launch, fetch a live quote, review the preview (amount in/out, fee, minimum received, approve step if needed), then confirm the buy/sell.</li>
+          <li>Watch graduation progress; when the threshold is reached, review and then confirm migration to the canonical pool.</li>
+          <li>Verify every transaction hash in the explorer before moving on.</li>
         </ol>
       </div>
     </div>
@@ -597,36 +628,36 @@ npm install viem</pre>
   <div class="wrap">
     <div class="mission">
       <span class="label" style="color:#7DD3A8">Ammora Builder Program · Testnet GIWA Sepolia 91342</span>
-      <h2>Checklist lifecycle launchpad kamu</h2>
-      <p>Kerjakan berurutan di testnet. Leaderboard resmi diurutkan dari fee partner terindeks dari kurva launch GIWA (dalam WETH); proyek yang disetujui tampil setelah data fee/volume memenuhi syarat. <b style="color:#fff">Post X tidak wajib</b> — pengumuman &amp; sorotan X dipilih Ammora setelah review, bukan syarat yang kamu posting sendiri.</p>
+      <h2>Your launchpad lifecycle checklist</h2>
+      <p>Work through these in order on testnet. The official leaderboard is ranked by indexed partner fees from GIWA launch curves (in WETH); approved projects appear once their fee/volume data qualifies. <b style="color:#fff">An X post is not required</b> — X announcements &amp; spotlights are chosen by Ammora after review, not something you must post yourself.</p>
       <div class="mission-grid">
         <ul class="checklist">
-          <li><span class="check">1</span><div><b>Pilih nama &amp; fee pemilik</b><span id="lifeStep1">Nama: Lele Pump · fee pemilik pilihan: 1,5% (1% / 1,5% / 2% / kustom). Atur di bagian Builder Program di atas.</span></div></li>
-          <li><span class="check">2</span><div><b>Siapkan Config policy kamu sendiri</b><span>Fee, split Creator/Partner, kurva, dan threshold graduation hidup di Config. Masukkan <b>Config ID + hash</b> dari policy yang sudah kamu review di form Create dan loloskan graduation-readiness gate — Config 6 tetap terblokir, tidak ada pengganti otomatis.</span></div></li>
-          <li><span class="check">3</span><div><b>Connect wallet di GIWA Sepolia (91342)</b><span>Isi test ETH untuk gas dan WETH untuk quote kurva (saldo terpisah). Semua transaksi ditandatangani wallet kamu sendiri; halaman ini tidak pernah memegang kunci.</span></div></li>
-          <li><span class="check">4</span><div><b>Create launch token pertama</b><span>Simulasi <span class="mono" style="color:#7DD3A8">eth_call</span> dulu setelah gate QUALIFIED, lalu kirim <span class="mono" style="color:#7DD3A8">createLaunch</span> ke factory V4 dan simpan hash + alamat token/kurva dari receipt.</span></div></li>
-          <li><span class="check">5</span><div><b>Uji buy &amp; sell di bonding curve</b><span>Quote live dari kurva, cek fee dan minimum diterima sebelum approve &amp; <span class="mono" style="color:#7DD3A8">swapExactInput</span>. Tampilkan rencana transaksi dan estimasi fee sebelum minta tanda tangan.</span></div></li>
-          <li><span class="check">6</span><div><b>Graduation → migrasi ke pool</b><span>Buy terakhir mencapai threshold, lalu transaksi migrasi terpisah (<span class="mono" style="color:#7DD3A8">migrate()</span>) membuka canonical pool. Verifikasi pool dari receipt sebelum trading lanjut di sana.</span></div></li>
-          <li><span class="check">7</span><div><b>Klaim fee Creator / Partner</b><span>Fee terakumulasi diklaim wallet yang berhak lewat FeeVault — di sinilah bagian fee pemilikmu terkumpul dari aktivitas trading.</span></div></li>
-          <li><span class="check">8</span><div><b>Daftarkan launchpad untuk leaderboard</b><span>Siapkan draf aplikasi di kanan, lalu register / minta review ranking lewat Builder Program resmi. Draf di halaman ini tidak terkirim ke mana pun.</span></div></li>
+          <li><span class="check">1</span><div><b>Choose your name &amp; owner fee</b><span id="lifeStep1">Name: Lele Pump · chosen owner fee: 1.5% (1% / 1.5% / 2% / custom). Set it in the Builder Program section above.</span></div></li>
+          <li><span class="check">2</span><div><b>Prepare your own Config policy</b><span>Fees, the Creator/Partner split, the curve, and the graduation threshold live in the Config. Enter the <b>Config ID + hash</b> from a policy you have already reviewed in the Create form and pass the graduation-readiness gate — Config 6 stays blocked, with no automatic replacement.</span></div></li>
+          <li><span class="check">3</span><div><b>Connect your wallet on GIWA Sepolia (91342)</b><span>Fund test ETH for gas and WETH for curve quotes (separate balances). Every transaction is signed by your own wallet; this page never holds your keys.</span></div></li>
+          <li><span class="check">4</span><div><b>Create your first token launch</b><span>Simulate with <span class="mono" style="color:#7DD3A8">eth_call</span> first after the gate is QUALIFIED, then send <span class="mono" style="color:#7DD3A8">createLaunch</span> to the V4 factory and save the hash + token/curve addresses from the receipt.</span></div></li>
+          <li><span class="check">5</span><div><b>Test buys &amp; sells on the bonding curve</b><span>Quote live from the curve, check the fee and minimum received before approving &amp; <span class="mono" style="color:#7DD3A8">swapExactInput</span>. Show the transaction plan and estimated fees before requesting a signature.</span></div></li>
+          <li><span class="check">6</span><div><b>Graduation → migration to the pool</b><span>The final buy reaches the threshold, then a separate migration transaction (<span class="mono" style="color:#7DD3A8">migrate()</span>) opens the canonical pool. Verify the pool from the receipt before trading further there.</span></div></li>
+          <li><span class="check">7</span><div><b>Claim Creator / Partner fees</b><span>Accumulated fees are claimed by the entitled wallet through the FeeVault — this is where your owner fee share collects from trading activity.</span></div></li>
+          <li><span class="check">8</span><div><b>Register your launchpad for the leaderboard</b><span>Prepare the application draft on the right, then register / request a ranking review through the official Builder Program. The draft on this page is not sent anywhere.</span></div></li>
         </ul>
         <div class="x-box">
-          <h3>Draf aplikasi leaderboard — belum dikirim</h3>
+          <h3>Leaderboard application draft — not sent yet</h3>
           <label class="dark-label" for="appName">Project name</label>
-          <input class="dark-input" type="text" id="appName" value="Lele Pump" maxlength="60" placeholder="Nama proyek launchpad kamu">
+          <input class="dark-input" type="text" id="appName" value="Lele Pump" maxlength="60" placeholder="Your launchpad project name">
           <label class="dark-label" for="appWebsite">Website</label>
-          <input class="dark-input" type="text" id="appWebsite" value="" placeholder="https://… (link launchpad kamu)" spellcheck="false">
-          <label class="dark-label" for="appTelegram">Kontak Telegram</label>
+          <input class="dark-input" type="text" id="appWebsite" value="" placeholder="https://… (your launchpad link)" spellcheck="false">
+          <label class="dark-label" for="appTelegram">Telegram contact</label>
           <input class="dark-input" type="text" id="appTelegram" value="" placeholder="@username Telegram" spellcheck="false">
-          <label class="dark-label" for="appX">Kontak X</label>
+          <label class="dark-label" for="appX">X contact</label>
           <input class="dark-input" type="text" id="appX" value="" placeholder="@username X" spellcheck="false">
-          <label class="dark-label" for="appDraft">Pratinjau draf</label>
-          <textarea class="dark-input" id="appDraft" rows="8" readonly aria-label="Pratinjau draf aplikasi leaderboard"></textarea>
+          <label class="dark-label" for="appDraft">Draft preview</label>
+          <textarea class="dark-input" id="appDraft" rows="8" readonly aria-label="Leaderboard application draft preview"></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-            <button class="btn btn-primary btn-sm" type="button" id="copyDraftBtn">Copy draf aplikasi</button>
-            <a class="btn btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)">Register di Builder Program ↗</a>
+            <button class="btn btn-primary btn-sm" type="button" id="copyDraftBtn">Copy application draft</button>
+            <a class="btn btn-sm" href="https://ammora.org/builders" target="_blank" rel="noopener" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25)">Register in the Builder Program ↗</a>
           </div>
-          <p style="margin-top:12px;font-size:12.5px">Draf ini hanya disiapkan di browser kamu — tidak ada submit dari halaman ini. Kirim sendiri lewat <a href="https://ammora.org/builders" target="_blank" rel="noopener" style="color:#7DD3A8">ammora.org/builders</a> setelah lifecycle testnet di kiri beres. Post X tidak wajib untuk ikut program.</p>
+          <p style="margin-top:12px;font-size:12.5px">This draft is only prepared in your browser — nothing is submitted from this page. Send it yourself via <a href="https://ammora.org/builders" target="_blank" rel="noopener" style="color:#7DD3A8">ammora.org/builders</a> once the testnet lifecycle on the left is done. An X post is not required to join the program.</p>
         </div>
       </div>
     </div>
@@ -635,13 +666,13 @@ npm install viem</pre>
 
 <footer>
   <div class="wrap">
-    <span><b style="color:var(--ink)">Lele Pump</b> — live di GIWA Sepolia testnet.</span>
+    <span><b style="color:var(--ink)">Lele Pump</b> — live on the GIWA Sepolia testnet.</span>
     <span class="spacer"></span>
     <a href="https://ammora.org/builders" target="_blank" rel="noopener">Builder Program</a>
     <a href="https://docs.ammora.org/guides/launchpad" target="_blank" rel="noopener">Docs</a>
     <a href="https://www.npmjs.com/package/@ammora-protocol/sdk" target="_blank" rel="noopener">npm SDK</a>
     <a href="https://sepolia-explorer.giwa.io" target="_blank" rel="noopener">Explorer</a>
-    <span>Token testnet tidak bernilai — jangan gunakan dana mainnet.</span>
+    <span>Testnet tokens have no value — do not use mainnet funds.</span>
   </div>
 </footer>
 
@@ -686,12 +717,12 @@ npm install viem</pre>
     clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3600);
   }
   function copyText(text, okMsg){
-    function done(){ toast(okMsg || "Tersalin ke clipboard."); }
+    function done(){ toast(okMsg || "Copied to clipboard."); }
     if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, function(){ fallback(); }); } else fallback();
     function fallback(){
       var ta = document.createElement("textarea"); ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch(e){ toast("Gagal menyalin — salin manual ya."); }
+      try { document.execCommand("copy"); done(); } catch(e){ toast("Copy failed — please copy manually."); }
       document.body.removeChild(ta);
     }
   }
@@ -849,9 +880,9 @@ npm install viem</pre>
   function updateWalletUI(){
     var label = account ? shortAddr(account) : "Connect Wallet";
     $("#walletBtn").textContent = label;
-    $("#walletBtn2").textContent = account ? "Terhubung ✓" : "Connect Wallet";
+    $("#walletBtn2").textContent = account ? "Connected ✓" : "Connect Wallet";
     $("#wAddr").innerHTML = account ? '<a href="'+EXPLORER+"/address/"+account+'" target="_blank" rel="noopener" style="color:#7DD3A8">'+shortAddr(account)+"</a>" : "—";
-    $("#wNet").textContent = account ? (walletChain===CHAIN_ID ? "GIWA Sepolia (91342) ✓" : "Chain " + walletChain + " — salah network") : "—";
+    $("#wNet").textContent = account ? (walletChain===CHAIN_ID ? "GIWA Sepolia (91342) ✓" : "Chain " + walletChain + " — wrong network") : "—";
     $("#wrongNetBanner").classList.toggle("hidden", !(account && walletChain!==CHAIN_ID));
     $("#refreshBalBtn").classList.toggle("hidden", !account);
     $("#wExplorer").classList.toggle("hidden", !account);
@@ -867,10 +898,10 @@ npm install viem</pre>
     ]).then(function(res){
       $("#wEth").textContent = fmtNum(BigInt(res[0]), 18) + " ETH";
       $("#wWeth").textContent = fmtNum(BigInt(res[1]), 18) + " WETH";
-    }).catch(function(){ $("#wEth").textContent="gagal dimuat"; });
+    }).catch(function(){ $("#wEth").textContent="failed to load"; });
   }
   function ensureWallet(){
-    if (!hasWallet){ toast("Wallet tidak terdeteksi — install MetaMask dulu ya."); $("#noWalletBanner").classList.remove("hidden"); return false; }
+    if (!hasWallet){ toast("No wallet detected — please install MetaMask first."); $("#noWalletBanner").classList.remove("hidden"); return false; }
     return true;
   }
   function switchChain(){
@@ -885,7 +916,7 @@ npm install viem</pre>
             rpcUrls: [RPC], blockExplorerUrls: [EXPLORER]
           }]}).then(function(){ return true; });
         }
-        toast("Gagal pindah network: " + (e && e.message ? e.message.slice(0,120) : "ditolak"));
+        toast("Failed to switch network: " + (e && e.message ? e.message.slice(0,120) : "rejected"));
         return false;
       });
   }
@@ -900,11 +931,11 @@ npm install viem</pre>
       // Jalur baca via provider wallet baru tersedia setelah connect — baca
       // ulang stats/scan yang mungkin sempat gagal lewat fetch.
       loadStats(); if (!scanDone) scanLaunches();
-      if (walletChain !== CHAIN_ID){ toast("Wallet terhubung, tapi network salah — pindah ke GIWA Sepolia ya."); }
-      else toast("Wallet terhubung di GIWA Sepolia ✓");
+      if (walletChain !== CHAIN_ID){ toast("Wallet connected, but on the wrong network — please switch to GIWA Sepolia."); }
+      else toast("Wallet connected on GIWA Sepolia ✓");
       renderLaunches(currentFilter);
       refreshTradeBalances(); if (($("#fConfig").value || "").trim() !== "") verifyConfig(false);
-    }).catch(function(e){ toast("Connect dibatalkan: " + (e && e.message ? e.message.slice(0,100) : "")); });
+    }).catch(function(e){ toast("Connection cancelled: " + (e && e.message ? e.message.slice(0,100) : "")); });
   }
   function sendTx(tx){
     // tx: {to, data, value(BigInt)}
@@ -918,9 +949,9 @@ npm install viem</pre>
       (function poll(){
         rpc("eth_getTransactionReceipt", [hash]).then(function(r){
           if (r) resolve(r);
-          else if (++tries > 90) reject(new Error("Receipt timeout — cek explorer: " + hash));
+          else if (++tries > 90) reject(new Error("Receipt timeout — check the explorer: " + hash));
           else setTimeout(poll, 2500);
-        }).catch(function(){ if (++tries > 90) reject(new Error("Receipt gagal dibaca")); else setTimeout(poll, 2500); });
+        }).catch(function(){ if (++tries > 90) reject(new Error("Could not read the receipt")); else setTimeout(poll, 2500); });
       })();
     });
   }
@@ -931,7 +962,7 @@ npm install viem</pre>
   $("#walletBtn").addEventListener("click", connectWallet);
   $("#walletBtn2").addEventListener("click", connectWallet);
   $("#switchBtn").addEventListener("click", function(){ switchChain(); });
-  $("#refreshBalBtn").addEventListener("click", function(){ refreshBalances(); toast("Saldo diperbarui dari chain."); });
+  $("#refreshBalBtn").addEventListener("click", function(){ refreshBalances(); toast("Balances refreshed from the chain."); });
 
   /* ===== Tx log ===== */
   function logTx(msg, hash){
@@ -964,20 +995,20 @@ npm install viem</pre>
       // Jangan berhenti di satu kegagalan: tampilkan status jujur + jadwalkan
       // percobaan ulang otomatis (rpc() sendiri sudah retry + ganti jalur
       // via provider wallet sebelum menyerah sampai sini).
-      $("#blockPill").textContent = "RPC error — klik untuk coba lagi";
+      $("#blockPill").textContent = "RPC error — click to retry";
       $("#stBlock").textContent = "RPC error";
       $("#netDot").classList.add("off");
       scheduleStatsRetry();
     });
     ethCallUint(REGISTRY, SEL.nextConfigId).then(function(v){
-      $("#stConfigs").textContent = v.toString() + " (ID 0–" + (v-1n).toString() + ")";
+      $("#stConfigs").textContent = v.toString() + " (IDs 0–" + (v-1n).toString() + ")";
     }).catch(function(){ $("#stConfigs").textContent = "—"; });
     rpc("eth_getCode", [FACTORY, "latest"]).then(function(code){
-      $("#vFactory").textContent = code && code.length > 10 ? "✓ kode terpasang (" + ((code.length-2)/2).toLocaleString("en-US") + " bytes)" : "✗ tidak ada kode";
-    }).catch(function(){ $("#vFactory").textContent = "gagal diverifikasi"; });
+      $("#vFactory").textContent = code && code.length > 10 ? "✓ code deployed (" + ((code.length-2)/2).toLocaleString("en-US") + " bytes)" : "✗ no code found";
+    }).catch(function(){ $("#vFactory").textContent = "verification failed"; });
     Promise.all([ ethCall(REGISTRY, SEL.cfgEnabled + encUint(6n)), ethCall(REGISTRY, SEL.cfgHash + encUint(6n)) ]).then(function(r){
       var h6 = (r[1] || "").toLowerCase();
-      $("#vCfg6").textContent = (h6 === BAD_CFG_HASH ? "✓ hash terblokir terkonfirmasi" : "hash " + h6.slice(0, 14) + "…") + " · " + (BigInt(r[0])===0n ? "enabled = false" : "enabled = true — tetap DIBLOKIR untuk launch baru");
+      $("#vCfg6").textContent = (h6 === BAD_CFG_HASH ? "✓ blocked hash confirmed" : "hash " + h6.slice(0, 14) + "…") + " · " + (BigInt(r[0])===0n ? "enabled = false" : "enabled = true — still BLOCKED for new launches");
     }).catch(function(){ $("#vCfg6").textContent = "—"; });
   }
 
@@ -1022,8 +1053,8 @@ npm install viem</pre>
     });
   }
   function scanLaunches(){
-    $("#scanStatus").textContent = "Memindai event LaunchCreated dari block terbaru ke belakang (maks ±72.000 block)…";
-    $("#launchGrid").innerHTML = '<div class="skel">Menghubungi factory V4 di GIWA Sepolia…</div><div class="skel">Membaca event LaunchCreated…</div><div class="skel">Memuat state kurva live…</div>';
+    $("#scanStatus").textContent = "Scanning LaunchCreated events backwards from the latest block (max ~72,000 blocks)…";
+    $("#launchGrid").innerHTML = '<div class="skel">Contacting the V4 factory on GIWA Sepolia…</div><div class="skel">Reading LaunchCreated events…</div><div class="skel">Loading live curve state…</div>';
     return rpc("eth_blockNumber", []).then(function(b){
       var latest = BigInt(b); var found = []; var chunks = 0;
       function nextChunk(){
@@ -1054,22 +1085,22 @@ npm install viem</pre>
       return Promise.all(found.map(enrichLaunch));
     }).then(function(enriched){
       launches = enriched; scanDone = true;
-      $("#stLaunches").textContent = launches.length + " terbaru";
-      $("#fetchNote").innerHTML = "Terakhir dibaca dari RPC <span class='mono'>sepolia-rpc.giwa.io</span> · " + new Date().toLocaleTimeString("id-ID") + " · Scan ulang kapan saja dengan tombol di bagian Launches.";
-      $("#scanStatus").textContent = launches.length ? ("Menampilkan " + launches.length + " launch on-chain terbaru dari factory V4.") : "Tidak ada launch ditemukan pada rentang scan — coba scan ulang.";
+      $("#stLaunches").textContent = launches.length + " latest";
+      $("#fetchNote").innerHTML = "Last read from RPC <span class='mono'>sepolia-rpc.giwa.io</span> · " + new Date().toLocaleTimeString("en-US") + " · Rescan anytime with the button in the Launches section.";
+      $("#scanStatus").textContent = launches.length ? ("Showing the " + launches.length + " latest on-chain launches from the V4 factory.") : "No launches found in the scanned range — try rescanning.";
       renderLaunches(currentFilter);
     }).catch(function(e){
       $("#launchGrid").innerHTML = "";
       if (!scanAutoRetried){
         scanAutoRetried = true;
-        $("#scanStatus").textContent = "Gagal membaca chain: " + e.message + " — mencoba lagi otomatis dalam 5 detik…";
+        $("#scanStatus").textContent = "Failed to read the chain: " + e.message + " — retrying automatically in 5 seconds…";
         setTimeout(function(){ scanLaunches(); }, 5000);
       } else {
-        $("#scanStatus").textContent = "Gagal membaca chain: " + e.message + " — pembacaan sudah dicoba lewat provider wallet (bila terhubung) dan RPC publik. Periksa koneksi, lalu tekan Scan ulang. Bila kamu membuka dari browser dalam aplikasi, coba buka halaman ini dari browser MetaMask atau Chrome.";
+        $("#scanStatus").textContent = "Failed to read the chain: " + e.message + " — reads were already tried via the wallet provider (if connected) and the public RPC. Check your connection, then press Rescan. If you opened this in an in-app browser, try opening it in the MetaMask browser or Chrome.";
       }
     });
   }
-  function badgeFor(k){ return k==="grad" ? '<span class="badge grad">Graduated</span>' : k==="near" ? '<span class="badge near">Siap Migrasi</span>' : '<span class="badge live">Bonding</span>'; }
+  function badgeFor(k){ return k==="grad" ? '<span class="badge grad">Graduated</span>' : k==="near" ? '<span class="badge near">Ready to Migrate</span>' : '<span class="badge live">Bonding</span>'; }
   function renderLaunches(filter){
     currentFilter = filter || "all";
     var grid = $("#launchGrid"); if (!scanDone) return;
@@ -1087,11 +1118,11 @@ npm install viem</pre>
         '<div><span>Creator</span><b>'+shortAddr(t.creator)+'</b></div><div><span>Block</span><b>'+t.block.toLocaleString("en-US")+'</b></div></div>'+
         '<div><div class="prog-head">Graduation <span>'+fmtNum(t.qRes,18,4)+' / '+fmtNum(t.thresh,18,2)+' WETH</span></div>'+
         '<div class="progress" style="margin-top:6px"><i style="width:'+t.pct+'%"></i></div></div>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-trade="'+esc(t.curve)+'" style="flex:1">'+(t.graduated?"Lihat Pool":"Trade di Kurva")+'</button>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" type="button" data-trade="'+esc(t.curve)+'" style="flex:1">'+(t.graduated?"View Pool":"Trade on Curve")+'</button>'+
         '<a class="btn btn-ghost" href="'+EXPLORER+"/tx/"+t.tx+'" target="_blank" rel="noopener">Tx Launch ↗</a></div>';
       grid.appendChild(el);
     });
-    $("#emptyNote").textContent = shown===0 ? (currentFilter==="mine" ? "Belum ada launch dari wallet ini pada hasil scan. Launch token pertamamu lewat form Create di bawah!" : "Tidak ada launch pada filter ini.") : "";
+    $("#emptyNote").textContent = shown===0 ? (currentFilter==="mine" ? "No launches from this wallet in the scan results yet. Launch your first token with the Create form below!" : "No launches match this filter.") : "";
     $$("[data-trade]").forEach(function(b){ b.addEventListener("click", function(){
       var t = launches.filter(function(x){ return x.curve === b.getAttribute("data-trade"); })[0];
       if (t) selectLaunch(t);
@@ -1136,8 +1167,8 @@ npm install viem</pre>
   function selectLaunch(t){
     sel = t; lastQuote = null; pendingTradeKey = null; $("#tradePlan").classList.add("hidden"); $("#cancelTradePlanBtn").classList.add("hidden");
     $("#tTitle").textContent = t.name + " ($" + t.sym + ")";
-    $("#tSub").innerHTML = 'Kurva: <a href="'+EXPLORER+"/address/"+t.curve+'" target="_blank" rel="noopener" class="mono">'+t.curve+'</a><br>Token: <span class="mono">'+t.token+'</span> · Creator: <span class="mono">'+shortAddr(t.creator)+'</span> · Config #'+t.configId.toString();
-    $("#tradeIntro").innerHTML = "Quote &amp; eksekusi untuk <b>" + esc(t.name) + "</b> dibaca live dari kurva ALC-nya.";
+    $("#tSub").innerHTML = 'Curve: <a href="'+EXPLORER+"/address/"+t.curve+'" target="_blank" rel="noopener" class="mono">'+t.curve+'</a><br>Token: <span class="mono">'+t.token+'</span> · Creator: <span class="mono">'+shortAddr(t.creator)+'</span> · Config #'+t.configId.toString();
+    $("#tradeIntro").innerHTML = "Quotes &amp; execution for <b>" + esc(t.name) + "</b> are read live from its ALC curve.";
     refreshCurveState(); drawQuoteChart(); refreshQuote(); refreshTradeBalances();
     document.getElementById("trade").scrollIntoView({ behavior:"smooth" });
   }
@@ -1158,9 +1189,9 @@ npm install viem</pre>
       $("#tProg").style.width = sel.pct + "%";
       $("#tProgTxt").textContent = sel.pct.toFixed(2) + "%";
       $("#tQRes").textContent = fmtNum(sel.qRes, 18) + " WETH";
-      $("#tThresh").textContent = sel.thresh > 0n ? fmtNum(sel.thresh, 18) + " WETH" : "— (threshold base)";
+      $("#tThresh").textContent = sel.thresh > 0n ? fmtNum(sel.thresh, 18) + " WETH" : "— (base threshold)";
       $("#tFee").textContent = (Number(r[2]) / 100).toFixed(2) + "% (" + r[2].toString() + " bps)";
-      $("#tStatus").textContent = sel.graduated ? "Graduated" : sel.ready ? "Siap migrasi" : "Bonding (status " + r[3].toString() + ")";
+      $("#tStatus").textContent = sel.graduated ? "Graduated" : sel.ready ? "Ready to migrate" : "Bonding (status " + r[3].toString() + ")";
       $("#tPool").textContent = sel.graduated ? sel.pool : "—";
       $("#migrateBtn").classList.toggle("hidden", !sel.ready);
       $("#migrateHint").classList.toggle("hidden", !sel.ready);
@@ -1192,7 +1223,7 @@ npm install viem</pre>
     });
     chain.then(function(){
       tradeDir = wasDir;
-      if (pts.length < 2){ $("#chartNote").textContent = "Quote live tidak mengembalikan titik harga untuk kurva ini (mungkin sudah graduated)."; return; }
+      if (pts.length < 2){ $("#chartNote").textContent = "Live quotes returned no price points for this curve (it may have already graduated)."; return; }
       var maxX = pts[pts.length-1].x, maxY = Math.max.apply(null, pts.map(function(p){ return p.y; })) * 1.1;
       var minY = Math.min.apply(null, pts.map(function(p){ return p.y; })) * 0.9;
       var d = "", i, x, y;
@@ -1206,7 +1237,7 @@ npm install viem</pre>
       var last = pts[pts.length-1];
       var dot = $("#qDot"); dot.style.display = "";
       dot.setAttribute("cx", 44 + 500 * (last.x / maxX)); dot.setAttribute("cy", 200 - ((last.y - minY) / (maxY - minY)) * 176);
-      $("#chartNote").textContent = "Harga rata-rata live: ±" + last.y.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + sel.sym + " per 1 WETH pada ukuran beli " + last.x + " WETH (dari quoteExactInput on-chain).";
+      $("#chartNote").textContent = "Live average price: ~" + last.y.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " " + sel.sym + " per 1 WETH at a buy size of " + last.x + " WETH (from on-chain quoteExactInput).";
     });
   }
   function refreshTradeBalances(){
@@ -1220,26 +1251,26 @@ npm install viem</pre>
     }).catch(function(){ $("#qAllow").textContent = "—"; });
   }
   function updateQuoteNote(){
-    if (!sel){ $("#quoteNote").textContent = "Pilih launch dulu untuk mengambil quote."; return; }
-    if (!account){ $("#quoteNote").textContent = "Quote bersifat read-only. Connect wallet untuk mengeksekusi trade ini."; return; }
-    $("#quoteNote").textContent = "Quote live dari kontrak — akan di-quote ulang tepat sebelum transaksi dikirim.";
+    if (!sel){ $("#quoteNote").textContent = "Select a launch first to fetch a quote."; return; }
+    if (!account){ $("#quoteNote").textContent = "Quotes are read-only. Connect your wallet to execute this trade."; return; }
+    $("#quoteNote").textContent = "Live quote from the contract — it will be re-quoted right before the transaction is sent.";
   }
   function updateExecBtn(){
     var btn = $("#execTradeBtn");
-    if (!sel){ btn.disabled = true; btn.textContent = "Pilih launch dulu"; return; }
-    if (!account){ btn.disabled = false; btn.textContent = "Connect wallet untuk trade"; return; }
-    if (walletChain !== CHAIN_ID){ btn.disabled = false; btn.textContent = "Pindah ke GIWA Sepolia untuk trade"; return; }
+    if (!sel){ btn.disabled = true; btn.textContent = "Select a launch first"; return; }
+    if (!account){ btn.disabled = false; btn.textContent = "Connect wallet to trade"; return; }
+    if (walletChain !== CHAIN_ID){ btn.disabled = false; btn.textContent = "Switch to GIWA Sepolia to trade"; return; }
     btn.disabled = false;
-    btn.textContent = pendingTradeKey ? "Konfirmasi & tanda tangan di wallet" : (tradeDir === "buy" ? ("Preview rencana Buy $" + sel.sym) : ("Preview rencana Sell $" + sel.sym));
+    btn.textContent = pendingTradeKey ? "Confirm & sign in wallet" : (tradeDir === "buy" ? ("Preview Buy plan $" + sel.sym) : ("Preview Sell plan $" + sel.sym));
   }
   function refreshQuote(){
     var info = tokenInInfo(), out = tokenOutInfo();
     if (!sel || !info){ return; }
-    $("#tradeAmtLabel").textContent = tradeDir === "buy" ? "Jumlah WETH yang dibelanjakan" : ("Jumlah " + sel.sym + " yang dijual");
+    $("#tradeAmtLabel").textContent = tradeDir === "buy" ? "Amount of WETH to spend" : ("Amount of " + sel.sym + " to sell");
     var raw;
     try { raw = parseUnits($("#tradeAmt").value || "0", info.decimals); } catch(e){ raw = 0n; }
     if (raw <= 0n){ $("#qOut").textContent = "—"; $("#qFee").textContent = "—"; $("#qMin").textContent = "—"; lastQuote = null; return; }
-    $("#qOut").textContent = "mengambil quote…";
+    $("#qOut").textContent = "fetching quote…";
     callQuote(raw).then(function(q){
       lastQuote = q;
       var slip = BigInt($("#slipSel").value);
@@ -1249,8 +1280,8 @@ npm install viem</pre>
       $("#qMin").textContent = fmtNum(minOut, out.decimals) + " " + out.sym;
     }).catch(function(e){
       lastQuote = null;
-      $("#qOut").textContent = "quote gagal"; $("#qFee").textContent = "—"; $("#qMin").textContent = "—";
-      $("#quoteNote").textContent = "Kontrak menolak quote ini: " + e.message.slice(0, 140);
+      $("#qOut").textContent = "quote failed"; $("#qFee").textContent = "—"; $("#qMin").textContent = "—";
+      $("#quoteNote").textContent = "The contract rejected this quote: " + e.message.slice(0, 140);
     });
     refreshTradeBalances();
   }
@@ -1265,7 +1296,7 @@ npm install viem</pre>
   $("#dirSell").addEventListener("click", function(){ setDir("sell"); });
   $("#tradeAmt").addEventListener("input", function(){ pendingTradeKey = null; $("#tradePlan").classList.add("hidden"); $("#cancelTradePlanBtn").classList.add("hidden"); updateExecBtn(); clearTimeout(quoteTimer); quoteTimer = setTimeout(refreshQuote, 450); });
   $("#slipSel").addEventListener("change", function(){ pendingTradeKey = null; $("#tradePlan").classList.add("hidden"); $("#cancelTradePlanBtn").classList.add("hidden"); updateExecBtn(); refreshQuote(); });
-  $("#cancelTradePlanBtn").addEventListener("click", function(){ resetTradePlan(); toast("Preview dibatalkan — tidak ada transaksi dikirim."); });
+  $("#cancelTradePlanBtn").addEventListener("click", function(){ resetTradePlan(); toast("Preview cancelled — no transaction was sent."); });
   $$("#tradeQuick button").forEach(function(b){ b.addEventListener("click", function(){
     if (tradeDir !== "buy") setDir("buy");
     $("#tradeAmt").value = b.getAttribute("data-amt"); refreshQuote();
@@ -1276,56 +1307,56 @@ npm install viem</pre>
     if (walletChain !== CHAIN_ID){ switchChain(); return; }
     var info = tokenInInfo(), out = tokenOutInfo();
     var raw; try { raw = parseUnits($("#tradeAmt").value || "0", info.decimals); } catch(e){ raw = 0n; }
-    if (raw <= 0n){ toast("Isi jumlah yang valid dulu ya."); return; }
+    if (raw <= 0n){ toast("Please enter a valid amount first."); return; }
     var btn = this;
     var planKey = [sel.curve, tradeDir, raw.toString(), $("#slipSel").value, account].join("|");
     if (pendingTradeKey !== planKey){
       // PREVIEW dulu: quote pasar terkonfigurasi + rencana transaksi + estimasi fee.
       // Wallet TIDAK diminta tanda tangan pada klik ini.
-      btn.disabled = true; btn.textContent = "Mengambil quote untuk preview…";
+      btn.disabled = true; btn.textContent = "Fetching quote for preview…";
       Promise.all([callQuote(raw), ethCall(info.addr, SEL.allowance + encAddr(account) + encAddr(sel.curve)).catch(function(){ return "0x0"; })])
       .then(function(r){
         var q = r[0], allow = BigInt(r[1]);
-        if (q.amountOut <= 0n) throw new Error("Quote menghasilkan 0 output.");
+        if (q.amountOut <= 0n) throw new Error("The quote returned 0 output.");
         var slip = BigInt($("#slipSel").value);
         var minOut = q.amountOut * (10000n - slip) / 10000n;
         pendingTradeKey = planKey;
         $("#tradePlan").innerHTML =
-          "<b>Rencana transaksi — belum dikirim, belum ditandatangani</b>" +
-          '<div class="kv"><span>Aksi</span><b>' + (tradeDir === "buy" ? "Buy" : "Sell") + " $" + esc(sel.sym) + " di kurva ALC</b></div>" +
-          '<div class="kv"><span>Kamu kirim</span><b>' + fmtNum(raw, info.decimals) + " " + info.sym + "</b></div>" +
-          '<div class="kv"><span>Estimasi diterima (quote live)</span><b>±' + fmtNum(q.amountOut, out.decimals) + " " + out.sym + "</b></div>" +
-          '<div class="kv"><span>Estimasi fee kurva</span><b>' + fmtNum(q.fee, info.decimals) + " " + info.sym + "</b></div>" +
-          '<div class="kv"><span>Minimum diterima (slippage ' + (Number(slip)/100) + '%)</span><b>' + fmtNum(minOut, out.decimals) + " " + out.sym + "</b></div>" +
-          '<div class="kv"><span>Langkah wallet</span><b>' + (allow < raw ? "1) Approve " + info.sym + " → 2) swapExactInput" : "swapExactInput (allowance cukup)") + "</b></div>" +
-          '<div class="kv"><span>Kurva / penerima</span><b>' + shortAddr(sel.curve) + " / " + shortAddr(account) + "</b></div>" +
-          '<div class="kv"><span>Network / deadline</span><b>GIWA Sepolia 91342 · 10 menit sejak konfirmasi</b></div>' +
-          '<p class="hint" style="margin:8px 0 0">Gas testnet dibayar terpisah dan ditampilkan wallet saat tanda tangan. Klik tombol di bawah hanya bila rencana ini benar.</p>';
+          "<b>Transaction plan — not sent, not signed yet</b>" +
+          '<div class="kv"><span>Action</span><b>' + (tradeDir === "buy" ? "Buy" : "Sell") + " $" + esc(sel.sym) + " on the ALC curve</b></div>" +
+          '<div class="kv"><span>You send</span><b>' + fmtNum(raw, info.decimals) + " " + info.sym + "</b></div>" +
+          '<div class="kv"><span>Estimated received (live quote)</span><b>±' + fmtNum(q.amountOut, out.decimals) + " " + out.sym + "</b></div>" +
+          '<div class="kv"><span>Estimated curve fee</span><b>' + fmtNum(q.fee, info.decimals) + " " + info.sym + "</b></div>" +
+          '<div class="kv"><span>Minimum received (slippage ' + (Number(slip)/100) + '%)</span><b>' + fmtNum(minOut, out.decimals) + " " + out.sym + "</b></div>" +
+          '<div class="kv"><span>Wallet steps</span><b>' + (allow < raw ? "1) Approve " + info.sym + " → 2) swapExactInput" : "swapExactInput (allowance sufficient)") + "</b></div>" +
+          '<div class="kv"><span>Curve / recipient</span><b>' + shortAddr(sel.curve) + " / " + shortAddr(account) + "</b></div>" +
+          '<div class="kv"><span>Network / deadline</span><b>GIWA Sepolia 91342 · 10 minutes from confirmation</b></div>' +
+          '<p class="hint" style="margin:8px 0 0">Testnet gas is paid separately and shown by your wallet at signing. Only click the button below if this plan looks right.</p>';
         $("#tradePlan").classList.remove("hidden");
         $("#cancelTradePlanBtn").classList.remove("hidden");
-        btn.disabled = false; btn.textContent = "Konfirmasi & tanda tangan di wallet";
+        btn.disabled = false; btn.textContent = "Confirm & sign in wallet";
       }).catch(function(e){
         btn.disabled = false; updateExecBtn();
-        toast("Preview gagal: " + (e && e.message ? e.message.slice(0,120) : ""));
+        toast("Preview failed: " + (e && e.message ? e.message.slice(0,120) : ""));
       });
       return;
     }
     pendingTradeKey = null; $("#tradePlan").classList.add("hidden"); $("#cancelTradePlanBtn").classList.add("hidden");
-    btn.disabled = true; btn.textContent = "Menyiapkan quote final…";
+    btn.disabled = true; btn.textContent = "Preparing final quote…";
     callQuote(raw).then(function(q){
-      if (q.amountOut <= 0n) throw new Error("Quote menghasilkan 0 output — trade dibatalkan.");
+      if (q.amountOut <= 0n) throw new Error("The quote returned 0 output — trade cancelled.");
       var slip = BigInt($("#slipSel").value);
       var minOut = q.amountOut * (10000n - slip) / 10000n;
       var deadline = BigInt(Math.floor(Date.now()/1000) + 600);
-      logTx("Quote final: " + fmtNum(raw, info.decimals) + " " + info.sym + " → ±" + fmtNum(q.amountOut, out.decimals) + " " + out.sym + " (min " + fmtNum(minOut, out.decimals) + ")");
+      logTx("Final quote: " + fmtNum(raw, info.decimals) + " " + info.sym + " → ±" + fmtNum(q.amountOut, out.decimals) + " " + out.sym + " (min " + fmtNum(minOut, out.decimals) + ")");
       return ethCall(info.addr, SEL.allowance + encAddr(account) + encAddr(sel.curve)).then(function(h){
         var allow = BigInt(h);
         var proceed = Promise.resolve();
         if (allow < raw){
-          logTx("Allowance kurang — wallet akan meminta approve " + info.sym + " ke kurva…");
+          logTx("Allowance too low — your wallet will ask to approve " + info.sym + " to the curve…");
           proceed = sendTx({ to: info.addr, data: SEL.approve + encAddr(sel.curve) + encUint(raw), value: 0n })
-            .then(function(hash){ logTx("Approve terkirim, menunggu receipt…", hash); return waitReceipt(hash); })
-            .then(function(r){ if (r.status !== "0x1") throw new Error("Approve revert di chain."); logTx("Approve sukses ✓"); });
+            .then(function(hash){ logTx("Approve sent, waiting for receipt…", hash); return waitReceipt(hash); })
+            .then(function(r){ if (r.status !== "0x1") throw new Error("Approve reverted on-chain."); logTx("Approve succeeded ✓"); });
         }
         return proceed.then(function(){
           var data = SEL.swapExactInput + encUint(raw) + encUint(minOut) + encBool(tradeDir === "sell") + encBool(true) + encAddr(account) + encUint(deadline);
@@ -1333,15 +1364,15 @@ npm install viem</pre>
         });
       });
     }).then(function(hash){
-      logTx((tradeDir === "buy" ? "Buy" : "Sell") + " terkirim, menunggu konfirmasi…", hash);
+      logTx((tradeDir === "buy" ? "Buy" : "Sell") + " sent, waiting for confirmation…", hash);
       return waitReceipt(hash).then(function(r){
-        if (r.status !== "0x1") throw new Error("Trade revert di chain — cek explorer.");
-        logTx("Trade sukses ✓ di block " + parseInt(r.blockNumber, 16).toLocaleString("en-US"));
-        toast("Trade berhasil on-chain ✓");
+        if (r.status !== "0x1") throw new Error("Trade reverted on-chain — check the explorer.");
+        logTx("Trade succeeded ✓ in block " + parseInt(r.blockNumber, 16).toLocaleString("en-US"));
+        toast("Trade succeeded on-chain ✓");
       });
     }).catch(function(e){
-      logTx("Gagal: " + (e && e.message ? e.message.slice(0, 220) : "unknown"));
-      toast("Trade gagal — lihat log di panel trade.");
+      logTx("Failed: " + (e && e.message ? e.message.slice(0, 220) : "unknown"));
+      toast("Trade failed — see the log in the trade panel.");
     }).then(function(){
       btn.disabled = false; updateExecBtn(); refreshBalances(); refreshCurveState(); refreshQuote(); drawQuoteChart();
     });
@@ -1352,21 +1383,21 @@ npm install viem</pre>
     var btn = this;
     if (btn.getAttribute("data-preview") !== sel.curve){
       btn.setAttribute("data-preview", sel.curve);
-      logTx("Preview migrasi: migrate() di kurva " + shortAddr(sel.curve) + " → canonical pool ARL, value 0 + gas testnet. Klik tombol migrasi lagi untuk konfirmasi & tanda tangan.");
-      btn.textContent = "Konfirmasi migrasi & tanda tangan";
+      logTx("Migration preview: migrate() on curve " + shortAddr(sel.curve) + " → ARL canonical pool, value 0 + testnet gas. Click the migrate button again to confirm & sign.");
+      btn.textContent = "Confirm migration & sign";
       return;
     }
     btn.removeAttribute("data-preview");
-    btn.disabled = true; btn.textContent = "Mengirim migrasi…";
+    btn.disabled = true; btn.textContent = "Sending migration…";
     sendTx({ to: sel.curve, data: SEL.migrate, value: 0n }).then(function(hash){
-      logTx("Migrasi terkirim, menunggu receipt…", hash);
+      logTx("Migration sent, waiting for receipt…", hash);
       return waitReceipt(hash);
     }).then(function(r){
-      if (r.status !== "0x1") throw new Error("Migrasi revert.");
-      logTx("Graduation sukses ✓ — likuiditas pindah ke pool ARL.");
-      toast("Graduation berhasil ✓");
-    }).catch(function(e){ logTx("Migrasi gagal: " + (e && e.message ? e.message.slice(0, 200) : "")); })
-    .then(function(){ btn.disabled = false; btn.textContent = "Graduate / Migrate ke ARL →"; refreshCurveState(); scanLaunches(); });
+      if (r.status !== "0x1") throw new Error("Migration reverted.");
+      logTx("Graduation succeeded ✓ — liquidity moved to the ARL pool.");
+      toast("Graduation succeeded ✓");
+    }).catch(function(e){ logTx("Migration failed: " + (e && e.message ? e.message.slice(0, 200) : "")); })
+    .then(function(){ btn.disabled = false; btn.textContent = "Graduate / Migrate to ARL →"; refreshCurveState(); scanLaunches(); });
   });
 
   /* ===== Wrap / Unwrap WETH ===== */
@@ -1375,22 +1406,22 @@ npm install viem</pre>
     if (!account){ connectWallet(); return; }
     if (walletChain !== CHAIN_ID){ switchChain(); return; }
     var amt; try { amt = parseUnits($("#wrapAmt").value || "0", 18); } catch(e){ amt = 0n; }
-    if (amt <= 0n){ toast("Isi jumlah wrap yang valid."); return; }
+    if (amt <= 0n){ toast("Enter a valid wrap amount."); return; }
     var wKey = (isWrap ? "wrap" : "unwrap") + "|" + amt.toString() + "|" + account;
     if (pendingWrapKey !== wKey){
       pendingWrapKey = wKey;
-      toast("Preview: " + (isWrap ? "Wrap " : "Unwrap ") + fmtNum(amt,18) + " " + (isWrap ? "ETH → WETH" : "WETH → ETH") + " + gas testnet. Klik tombol yang sama lagi untuk konfirmasi & tanda tangan.");
+      toast("Preview: " + (isWrap ? "Wrap " : "Unwrap ") + fmtNum(amt,18) + " " + (isWrap ? "ETH → WETH" : "WETH → ETH") + " + testnet gas. Click the same button again to confirm & sign.");
       return;
     }
     pendingWrapKey = null;
     var p = isWrap
       ? sendTx({ to: WETH, data: SEL.deposit, value: amt })
       : sendTx({ to: WETH, data: SEL.withdraw + encUint(amt), value: 0n });
-    toast((isWrap ? "Wrap" : "Unwrap") + " dikirim ke wallet…");
+    toast((isWrap ? "Wrap" : "Unwrap") + " sent to your wallet…");
     p.then(function(hash){ return waitReceipt(hash); }).then(function(r){
       if (r.status !== "0x1") throw new Error("revert");
-      toast((isWrap ? "Wrap" : "Unwrap") + " sukses ✓"); refreshBalances(); refreshTradeBalances();
-    }).catch(function(e){ toast("Gagal: " + (e && e.message ? e.message.slice(0, 120) : "")); });
+      toast((isWrap ? "Wrap" : "Unwrap") + " succeeded ✓"); refreshBalances(); refreshTradeBalances();
+    }).catch(function(e){ toast("Failed: " + (e && e.message ? e.message.slice(0, 120) : "")); });
   }
   $("#wrapBtn").addEventListener("click", function(){ wrapAction(true); });
   $("#unwrapBtn").addEventListener("click", function(){ wrapAction(false); });
@@ -1423,21 +1454,21 @@ npm install viem</pre>
     return false;
   }
   function gateGuidance(){
-    return 'Pilih policy yang sudah direview: (1) buat Config milikmu sendiri lewat flow owner di docs (template wajib dikualifikasi ulang, beneficiary diganti milikmu), atau (2) pakai Config yang ID + hash-nya sudah kamu review dari policy wallet/aplikasimu. Tempel ID + hash-nya di sini, lalu jalankan gate. Halaman ini tidak menyediakan Config pengganti otomatis.';
+    return 'Choose a policy you have already reviewed: (1) create your own Config through the owner flow in the docs (templates must be re-qualified, with the beneficiary changed to yours), or (2) use a Config whose ID + hash you have reviewed from your wallet/application policy. Paste the ID + hash here, then run the gate. This page does not provide an automatic replacement Config.';
   }
   function setGate(status, detail){
     cfgGate.status = status;
     cfgVerified = status === "qualified" ? { id: cfgGate.id, enabled: true, hash: cfgGate.hash, readiness: cfgGate.readiness } : null;
     var sim = $("#simBtn"), sub = $("#launchSubmitBtn");
     if (status === "qualified"){
-      sim.disabled = false; sim.textContent = "2 · Simulasi launch (eth_call)";
+      sim.disabled = false; sim.textContent = "2 · Simulate with launch (eth_call)";
       sub.disabled = false; sub.textContent = "3 · Launch Token On-Chain →";
       $("#vGate").textContent = "✓ QUALIFIED — Config #" + cfgGate.id.toString() + " · block " + (cfgGate.block || "—");
     } else {
-      sim.disabled = true; sim.textContent = "2 · Simulasi launch (eth_call) — terkunci sampai gate lolos";
+      sim.disabled = true; sim.textContent = "2 · Simulate launch (eth_call) — locked until the gate passes";
       sub.disabled = true;
-      sub.textContent = status === "blocked" ? "3 · Launch DIBLOKIR oleh graduation gate" : "3 · Launch terkunci — pilih & kualifikasi Config dulu";
-      $("#vGate").textContent = status === "blocked" ? "⛔ BLOCKED — Create tidak tersedia untuk Config ini" : "Terkunci: belum ada Config yang dikualifikasi eksplisit";
+      sub.textContent = status === "blocked" ? "3 · Launch BLOCKED by the graduation gate" : "3 · Launch locked — select & qualify a Config first";
+      $("#vGate").textContent = status === "blocked" ? "⛔ BLOCKED — Create is not available for this Config" : "Locked: no Config has been explicitly qualified yet";
     }
     if (detail !== undefined && detail !== null) $("#vGate").title = detail;
     syncPreview();
@@ -1448,8 +1479,8 @@ npm install viem</pre>
     return out;
   }
   function deriveReadiness(W, segs){
-    if (!W || W.length < 38) throw new Error("Respons get() Registry tidak lengkap — adapter tidak bisa memverifikasi Config ini.");
-    if (!segs || !segs.length) throw new Error("Curve Config kosong / tidak terbaca — tidak bisa dikualifikasi.");
+    if (!W || W.length < 38) throw new Error("The Registry get() response is incomplete — the adapter cannot verify this Config.");
+    if (!segs || !segs.length) throw new Error("The Config curve is empty / unreadable — it cannot be qualified.");
     var totalSupply = W[3], decimals = Number(W[4]);
     var migQuoteThreshold = W[26], migBaseThreshold = W[27];
     var migQuoteFeeBps = W[29] <= 1000n ? Number(W[29]) : 0; // fee kata pertama setelah leftoverReceiver pada snapshot ini
@@ -1461,7 +1492,7 @@ npm install viem</pre>
     //   base(S)  = L·(S−lo)/(lo·S)   quote(S) = L·(S−lo)/2^128
     var totalBaseCap = 0n, totalQuoteCap = 0n, i, g;
     for (i = 0; i < segs.length; i++){ g = segs[i];
-      if (g.lo <= 0n || g.hi <= g.lo || g.liq <= 0n) throw new Error("Segmen kurva tidak valid — tidak bisa dikualifikasi.");
+      if (g.lo <= 0n || g.hi <= g.lo || g.liq <= 0n) throw new Error("Invalid curve segment — it cannot be qualified.");
       totalBaseCap += ceilDiv(g.liq * (g.hi - g.lo), g.lo * g.hi);
       totalQuoteCap += g.liq * (g.hi - g.lo) / (Q64 * Q64);
     }
@@ -1488,7 +1519,7 @@ npm install viem</pre>
           var need = migBaseThreshold - accB;
           // b(S)=need → S = L·lo / (L − need·lo)
           var den = g.liq - need * g.lo;
-          if (den <= 0n) throw new Error("migrationBaseThreshold tidak terjangkau di segmen kurva — tidak bisa dikualifikasi.");
+          if (den <= 0n) throw new Error("migrationBaseThreshold is unreachable within the curve segments — it cannot be qualified.");
           Smig = g.liq * g.lo / den;
           sold += need; quoteAtStop = accQFromBase(segs, i, Smig); break;
         }
@@ -1504,11 +1535,11 @@ npm install viem</pre>
       q += all[upto].liq * (S - all[upto].lo) / (Q64 * Q64);
       return q;
     }
-    if (Lmig <= 0n || Smax <= Smin) throw new Error("Likuiditas / rentang harga destinasi migrasi tidak terbaca — adapter tidak bisa menurunkan jumlah destinasi, jadi Config ini UNQUALIFIED.");
-    if (Smig < Smin || Smig > Smax) throw new Error("Harga migrasi terderivasi berada di luar rentang destinasi [sqrtMin, sqrtMax] — jumlah destinasi tidak bisa diverifikasi, Config ini UNQUALIFIED.");
+    if (Lmig <= 0n || Smax <= Smin) throw new Error("Migration destination liquidity / price range is unreadable — the adapter cannot derive destination amounts, so this Config is UNQUALIFIED.");
+    if (Smig < Smin || Smig > Smax) throw new Error("The derived migration price is outside the destination range [sqrtMin, sqrtMax] — destination amounts cannot be verified, so this Config is UNQUALIFIED.");
     var grossBaseReq = ceilDiv(Lmig * (Smax - Smig), Smax * Smig);
     var grossQuoteReq = ceilDiv(Lmig * (Smig - Smin), Q64 * Q64);
-    if (migBaseThreshold === 0n && grossBaseReq <= 0n) throw new Error("grossMigrationBaseRequired terderivasi 0 untuk migrationBaseThreshold = 0 — tidak valid, Config ini UNQUALIFIED.");
+    if (migBaseThreshold === 0n && grossBaseReq <= 0n) throw new Error("Derived grossMigrationBaseRequired is 0 for migrationBaseThreshold = 0 — invalid, so this Config is UNQUALIFIED.");
     var quoteAfterFees = quoteAtStop * BigInt(10000 - migQuoteFeeBps) / 10000n;
     var baseReserveAtMig = totalSupply - sold;
     var inv1 = totalSupply >= sold + grossBaseReq + lockedBaseTotal;
@@ -1534,17 +1565,17 @@ npm install viem</pre>
       '<div class="mono" style="font-size:11px;color:var(--muted);word-break:break-all;margin:4px 0 6px">hash ' + esc(hash || "") + '</div>' +
       row("totalSupply", fmtRaw(rd.totalSupply, dec) + " (raw " + rd.totalSupply.toString() + ")") +
       row("migrationQuoteThreshold", fmtRaw(rd.migQuoteThreshold, 18) + " WETH") +
-      row("migrationBaseThreshold", rd.migBaseThreshold === 0n ? "0 → gross base WAJIB terderivasi, bukan nol" : fmtRaw(rd.migBaseThreshold, dec)) +
+      row("migrationBaseThreshold", rd.migBaseThreshold === 0n ? "0 → gross base MUST be derived, never zero" : fmtRaw(rd.migBaseThreshold, dec)) +
       row("worstCaseCurveBaseSold", fmtRaw(rd.worstCaseCurveBaseSold, dec)) +
-      row("grossMigrationBaseRequired (terderivasi)", fmtRaw(rd.grossMigrationBaseRequired, dec)) +
-      row("grossMigrationQuoteRequired (terderivasi)", fmtRaw(rd.grossMigrationQuoteRequired, 18) + " WETH") +
+      row("grossMigrationBaseRequired (derived)", fmtRaw(rd.grossMigrationBaseRequired, dec)) +
+      row("grossMigrationQuoteRequired (derived)", fmtRaw(rd.grossMigrationQuoteRequired, 18) + " WETH") +
       row("lockedBaseTotal", fmtRaw(rd.lockedBaseTotal, dec)) +
-      row("quoteReserve setelah fee migrasi (" + rd.migQuoteFeeBps + " bps)", fmtRaw(rd.quoteAfterFees, 18) + " WETH") +
-      row("baseReserve saat migrasi (totalSupply − terjual)", fmtRaw(rd.baseReserveAtMig, dec)) +
-      inv("Invariant 1 — totalSupply ≥ sold + grossBase + locked", rd.inv1, rd.inv1 ? "lolos" : "GAGAL") +
-      inv("Invariant 2 — quoteReserveAfterFees ≥ grossQuote", rd.inv2, rd.inv2 ? "lolos" : "GAGAL") +
-      inv("Invariant 3 — baseReserve ≥ grossBase + locked", rd.inv3, rd.inv3 ? "lolos" : "GAGAL") +
-      (rd.migBaseThreshold > 0n ? inv("Rekonsiliasi migrationBaseThreshold = grossBase terderivasi", rd.reconcile, rd.reconcile ? "sama persis" : "BERBEDA") : "") +
+      row("quoteReserve after migration fees (" + rd.migQuoteFeeBps + " bps)", fmtRaw(rd.quoteAfterFees, 18) + " WETH") +
+      row("baseReserve at migration (totalSupply − sold)", fmtRaw(rd.baseReserveAtMig, dec)) +
+      inv("Invariant 1 — totalSupply ≥ sold + grossBase + locked", rd.inv1, rd.inv1 ? "pass" : "FAIL") +
+      inv("Invariant 2 — quoteReserveAfterFees ≥ grossQuote", rd.inv2, rd.inv2 ? "pass" : "FAIL") +
+      inv("Invariant 3 — baseReserve ≥ grossBase + locked", rd.inv3, rd.inv3 ? "pass" : "FAIL") +
+      (rd.migBaseThreshold > 0n ? inv("Reconciliation: migrationBaseThreshold = derived grossBase", rd.reconcile, rd.reconcile ? "exact match" : "MISMATCH") : "") +
       '</div>';
   }
   function metadataURI(){
@@ -1558,7 +1589,7 @@ npm install viem</pre>
     var sym = ($("#fSymbol").value || "MTK").toUpperCase();
     var cfgStr = ($("#fConfig").value || "").trim();
     $("#pvName").textContent = name;
-    $("#pvMeta").textContent = "$" + sym + " · " + (cfgStr ? ("Config #" + cfgStr) : "Config belum dipilih") + " · GIWA Sepolia";
+    $("#pvMeta").textContent = "$" + sym + " · " + (cfgStr ? ("Config #" + cfgStr) : "No Config selected yet") + " · GIWA Sepolia";
     $("#pvAvatar").textContent = sym.slice(0, 2);
     var uri = metadataURI();
     $("#pvUri").textContent = uri.slice(0, 42) + "… (" + uri.length + " chars)";
@@ -1566,28 +1597,28 @@ npm install viem</pre>
       // Tidak ada plan yang bisa dieksekusi sebelum gate lolos — termasuk untuk
       // Config mana pun yang diketik manual. Preview hanya berisi langkah kualifikasi.
       $("#sdkPreview").innerHTML =
-        '<span class="c">// Belum ada launch plan — graduation-readiness gate belum lolos.</span>\n' +
-        '<span class="c">// 1) Masukkan Config ID + hash dari policy yang SUDAH kamu review.</span>\n' +
-        '<span class="c">// 2) Jalankan verifikasi live: enabled + hash cocok, identitas</span>\n' +
-        '<span class="c">//    terblokir (chain 91342 / Registry 0x6d04…0aF9 / Config 6 /</span>\n' +
-        '<span class="c">//    hash 0x60489087…e667) ditolak, invariant graduation diperiksa.</span>\n' +
-        '<span class="c">// 3) Plan SDK untuk token ini baru digenerate setelah QUALIFIED.</span>\n' +
-        '<span class="c">// Status gate saat ini: ' + esc(cfgGate.status.toUpperCase()) + (cfgStr ? (' · Config #' + esc(cfgStr)) : ' · Config belum dipilih') + '</span>';
+        '<span class="c">// No launch plan yet — the graduation-readiness gate has not passed.</span>\n' +
+        '<span class="c">// 1) Enter the Config ID + hash from a policy you have ALREADY reviewed.</span>\n' +
+        '<span class="c">// 2) Run live verification: enabled + hash match, the blocked</span>\n' +
+        '<span class="c">//    identity (chain 91342 / Registry 0x6d04…0aF9 / Config 6 /</span>\n' +
+        '<span class="c">//    hash 0x60489087…e667) is rejected, graduation invariants checked.</span>\n' +
+        '<span class="c">// 3) The SDK plan for this token is only generated after QUALIFIED.</span>\n' +
+        '<span class="c">// Current gate status: ' + esc(cfgGate.status.toUpperCase()) + (cfgStr ? (' · Config #' + esc(cfgStr)) : ' · No Config selected yet') + '</span>';
       return;
     }
     var cfg = cfgStr;
     $("#sdkPreview").innerHTML =
       '<span class="k">import</span> { ALCClient, giwaSepoliaAutoRouteDeployment } <span class="k">from</span> <span class="s">"@ammora-protocol/sdk"</span>;\n\n' +
-      '<span class="c">// ' + esc(name) + ' ($' + esc(sym) + ') — Config #' + esc(cfg) + ' QUALIFIED oleh gate</span>\n' +
+      '<span class="c">// ' + esc(name) + ' ($' + esc(sym) + ') — Config #' + esc(cfg) + ' QUALIFIED by the gate</span>\n' +
       '<span class="c">// hash ' + esc((cfgGate.hash || "").slice(0, 18)) + '… · block ' + esc(String(cfgGate.block || "")) + ' · GIWA Sepolia 91342</span>\n' +
       '<span class="k">const</span> alc = <span class="k">new</span> ALCClient(publicClient, curve, registry);\n' +
-      '<span class="k">const</span> cfg = <span class="k">await</span> alc.getConfig(' + esc(cfg) + 'n); <span class="c">// enabled + hash + invariant graduation terverifikasi gate</span>\n' +
+      '<span class="k">const</span> cfg = <span class="k">await</span> alc.getConfig(' + esc(cfg) + 'n); <span class="c">// enabled + hash + graduation invariants verified by the gate</span>\n' +
       '<span class="k">const</span> plan = alc.planLaunchWithTokenConfig({\n' +
       '  factory: giwaSepoliaAutoRouteDeployment.contracts.launch.factory,\n' +
       '  name: <span class="s">"' + esc(name) + '"</span>, symbol: <span class="s">"' + esc(sym) + '"</span>,\n' +
       '  metadataURI: <span class="s">"data:application/json;base64,…"</span>,\n' +
       '  creatorMetadataURI: <span class="s">""</span>, configId: ' + esc(cfg) + 'n, tokenDecimals: cfg.config.tokenDecimals,\n' +
-      '});\n<span class="c">// walletClient.sendTransaction(plan) — wallet yang sign &amp; submit.</span>';
+      '});\n<span class="c">// walletClient.sendTransaction(plan) — the wallet signs &amp; submits.</span>';
   }
   function invalidateGate(reason){
     cfgGate = { status: "none", id: null, hash: null, expectedHash: null, readiness: null, block: null };
@@ -1610,7 +1641,7 @@ npm install viem</pre>
       var idVal = null; try { if (idStr !== "") idVal = BigInt(idStr); } catch(e){}
       if (isBlockedIdentity(idVal, expH || null)){
         cfgGate.status = "blocked";
-        $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ DIBLOKIR di picker.</b> Identitas ini cocok dengan policy terblokir resmi (GIWA Sepolia 91342 / Registry ' + REGISTRY + ' / Config 6 / hash ' + BAD_CFG_HASH + '). Create tidak akan pernah dibuka untuk identitas ini, seberapa pun status enabled-nya di Registry.</div>';
+        $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED in the picker.</b> This identity matches the official blocked policy (GIWA Sepolia 91342 / Registry ' + REGISTRY + ' / Config 6 / hash ' + BAD_CFG_HASH + '). Create will never open for this identity, regardless of its enabled status in the Registry.</div>';
         setGate("blocked"); return;
       }
       setGate("none");
@@ -1620,7 +1651,7 @@ npm install viem</pre>
     $("#fConfig").value = b.getAttribute("data-cfg");
     // Preset hanya mengisi ID untuk diamati; hash tidak pernah diisi otomatis.
     cfgGate = { status: "none", id: null, hash: null, expectedHash: null, readiness: null, block: null };
-    $("#cfgResult").innerHTML = '<p class="hint" style="margin-top:10px">Config #' + b.getAttribute("data-cfg") + ' terisi untuk diamati. Tempel hash-nya dari policy yang kamu review, lalu jalankan gate — preset ini tidak meloloskan apa pun.</p>';
+    $("#cfgResult").innerHTML = '<p class="hint" style="margin-top:10px">Config #' + b.getAttribute("data-cfg") + ' filled in for inspection. Paste its hash from the policy you reviewed, then run the gate — this preset qualifies nothing.</p>';
     $("#readinessBox").innerHTML = ""; $("#simResult").innerHTML = "";
     setGate("none");
   }); });
@@ -1629,17 +1660,17 @@ npm install viem</pre>
     var expHash = ($("#fConfigHash").value || "").trim().toLowerCase();
     cfgGate = { status: "none", id: null, hash: null, expectedHash: expHash || null, readiness: null, block: null };
     if (idStr === "" || Number(idStr) < 1){
-      $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — belum ada Config yang dipilih.</b><br>' + esc(gateGuidance()) + '</div>';
+      $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — no Config selected yet.</b><br>' + esc(gateGuidance()) + '</div>';
       $("#readinessBox").innerHTML = ""; setGate("none"); return Promise.resolve(cfgGate);
     }
-    var id; try { id = BigInt(idStr); } catch(e){ $("#cfgResult").innerHTML = '<div class="errbox">Config ID tidak valid.</div>'; setGate("none"); return Promise.resolve(cfgGate); }
+    var id; try { id = BigInt(idStr); } catch(e){ $("#cfgResult").innerHTML = '<div class="errbox">Invalid Config ID.</div>'; setGate("none"); return Promise.resolve(cfgGate); }
     cfgGate.id = id;
     if (isBlockedIdentity(id, expHash || null)){
       cfgGate.status = "blocked";
-      $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED — identitas terblokir resmi.</b><br>Chain 91342 / Registry <span class="mono">' + REGISTRY + '</span> / Config 6 / hash <span class="mono">' + BAD_CFG_HASH + '</span>. Ditolak di picker, di verifikasi ini, dan di jalur Create — walaupun Registry melaporkan enabled.</div>';
+      $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED — official blocked identity.</b><br>Chain 91342 / Registry <span class="mono">' + REGISTRY + '</span> / Config 6 / hash <span class="mono">' + BAD_CFG_HASH + '</span>. Rejected in the picker, in this verification, and in the Create path — even if the Registry reports it as enabled.</div>';
       $("#readinessBox").innerHTML = ""; setGate("blocked"); return Promise.resolve(cfgGate);
     }
-    $("#cfgResult").innerHTML = '<p class="hint" style="margin-top:10px">Memeriksa Config #' + id.toString() + ' + menurunkan reserve graduation dari Registry…</p>';
+    $("#cfgResult").innerHTML = '<p class="hint" style="margin-top:10px">Checking Config #' + id.toString() + ' + deriving graduation reserves from the Registry…</p>';
     return rpc("eth_blockNumber", []).then(function(bn){
       var block = parseInt(bn, 16); cfgGate.block = block;
       return Promise.all([
@@ -1653,27 +1684,27 @@ npm install viem</pre>
         cfgGate.hash = hash;
         if (isBlockedIdentity(id, hash)){
           cfgGate.status = "blocked";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED — hash on-chain cocok dengan policy terblokir.</b><br>Config #' + id.toString() + ' membawa hash <span class="mono">' + hash + '</span> yang sama dengan identitas Config 6 yang diperingatkan docs. Create ditolak.</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED — the on-chain hash matches the blocked policy.</b><br>Config #' + id.toString() + ' carries hash <span class="mono">' + hash + '</span>, the same as the Config 6 identity warned about in the docs. Create is rejected.</div>';
           $("#readinessBox").innerHTML = ""; setGate("blocked"); return cfgGate;
         }
         if (id >= r[2]){
           cfgGate.status = "blocked";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — Config #' + id.toString() + ' belum terdaftar.</b> Registry baru sampai ID ' + (r[2]-1n).toString() + '.</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — Config #' + id.toString() + ' is not registered yet.</b> The Registry only goes up to ID ' + (r[2]-1n).toString() + '.</div>';
           $("#readinessBox").innerHTML = ""; setGate("blocked"); return cfgGate;
         }
         if (!enabled){
           cfgGate.status = "blocked";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — Config #' + id.toString() + ' DISABLED di Registry.</b><br>Hash: <span class="mono">' + hash + '</span><br>Launch dari Config nonaktif akan revert.</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — Config #' + id.toString() + ' is DISABLED in the Registry.</b><br>Hash: <span class="mono">' + hash + '</span><br>A launch from an inactive Config will revert.</div>';
           $("#readinessBox").innerHTML = ""; setGate("blocked"); return cfgGate;
         }
         if (!expHash){
           cfgGate.status = "unqualified";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — hash eksplisit belum diisi.</b><br>Hash on-chain Config ini: <span class="mono">' + hash + '</span><br>Menemukan hash dari chain tidak sama dengan mengkualifikasinya: tempel hash dari policy yang sudah kamu review sendiri (harus sama persis), lalu jalankan gate lagi.<br><br>' + esc(gateGuidance()) + '</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — no explicit hash entered yet.</b><br>On-chain hash of this Config: <span class="mono">' + hash + '</span><br>Finding the hash on-chain is not the same as qualifying it: paste the hash from a policy you reviewed yourself (it must match exactly), then run the gate again.<br><br>' + esc(gateGuidance()) + '</div>';
           $("#readinessBox").innerHTML = ""; setGate("unqualified"); return cfgGate;
         }
         if (expHash !== hash){
           cfgGate.status = "blocked";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — hash tidak cocok.</b><br>Hash policy kamu: <span class="mono">' + esc(expHash) + '</span><br>Hash on-chain Config #' + id.toString() + ': <span class="mono">' + hash + '</span><br>Identitas yang kamu review bukan identitas di chain. Jangan lanjut — periksa kembali policy-mu, jangan sesuaikan hash hanya supaya lolos.</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>BLOCKED — hash mismatch.</b><br>Your policy hash: <span class="mono">' + esc(expHash) + '</span><br>On-chain hash of Config #' + id.toString() + ': <span class="mono">' + hash + '</span><br>The identity you reviewed is not the identity on-chain. Do not proceed — re-check your policy, and do not adjust the hash just to pass.</div>';
           $("#readinessBox").innerHTML = ""; setGate("blocked"); return cfgGate;
         }
         // Turunkan reserve graduation dari snapshot yang sama.
@@ -1688,23 +1719,23 @@ npm install viem</pre>
         try { rd = deriveReadiness(W, segs); }
         catch(e){
           cfgGate.status = "unqualified";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — reserve graduation tidak bisa diverifikasi.</b><br>' + esc(e.message) + '<br><br>' + esc(gateGuidance()) + '</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — graduation reserves cannot be verified.</b><br>' + esc(e.message) + '<br><br>' + esc(gateGuidance()) + '</div>';
           $("#readinessBox").innerHTML = ""; setGate("unqualified"); return cfgGate;
         }
         cfgGate.readiness = rd;
         renderReadiness(id, hash, rd, block);
         if (!rd.pass){
           cfgGate.status = "blocked";
-          $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED oleh graduation gate — invariant gagal.</b><br>Config #' + id.toString() + ' (enabled, hash cocok) tetap <b>tidak</b> lolos: enabled / registrasi / simulasi pembuatan saja tidak mengkualifikasi graduation. Lihat invariant yang gagal di panel readiness di bawah — persis pola insiden Config #6: kurva bisa menjual habis base inventory yang dibutuhkan pool graduation.<br><br>' + esc(gateGuidance()) + '</div>';
+          $("#cfgResult").innerHTML = '<div class="errbox"><b>⛔ BLOCKED by the graduation gate — an invariant failed.</b><br>Config #' + id.toString() + ' (enabled, hash matches) still does <b>not</b> pass: enabled / registration / creation simulation alone do not qualify graduation. See the failing invariant in the readiness panel below — exactly the Config #6 incident pattern: the curve can sell out the base inventory the graduation pool needs.<br><br>' + esc(gateGuidance()) + '</div>';
           setGate("blocked"); return cfgGate;
         }
         cfgGate.status = "qualified";
-        $("#cfgResult").innerHTML = '<div class="okbox"><b>✓ QUALIFIED — Config #' + id.toString() + ' lolos graduation-readiness gate.</b><br>Hash cocok dengan policy kamu: <span class="mono">' + hash + '</span><br>Enabled ✓ · identitas terblokir ✗ · ketiga invariant graduation ✓ pada block ' + block + '. Simulasi + launch terbuka — keduanya memeriksa ulang gate tepat sebelum tanda tangan.</div>';
+        $("#cfgResult").innerHTML = '<div class="okbox"><b>✓ QUALIFIED — Config #' + id.toString() + ' passed the graduation-readiness gate.</b><br>Hash matches your policy: <span class="mono">' + hash + '</span><br>Enabled ✓ · blocked identity ✗ · all three graduation invariants ✓ at block ' + block + '. Simulation + launch are unlocked — both re-check the gate right before signing.</div>';
         setGate("qualified"); return cfgGate;
       });
     }).catch(function(e){
       cfgGate.status = "unqualified";
-      $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — verifikasi gagal dibaca.</b> ' + esc(e.message.slice(0, 160)) + '<br>Gate gagal-tertutup: Create tetap terkunci sampai snapshot chain bisa dibaca penuh.</div>';
+      $("#cfgResult").innerHTML = '<div class="errbox"><b>UNQUALIFIED — verification could not be read.</b> ' + esc(e.message.slice(0, 160)) + '<br>The gate fails closed: Create stays locked until a full chain snapshot can be read.</div>';
       $("#readinessBox").innerHTML = ""; setGate("unqualified"); return cfgGate;
     });
   }
@@ -1720,16 +1751,16 @@ npm install viem</pre>
     return SEL.createLaunch + word(BigInt(o1)) + word(BigInt(o2)) + word(BigInt(o3)) + encUint(cfg) + t1 + t2 + t3;
   }
   function simulateLaunch(){
-    if (!account){ toast("Connect wallet dulu — alamat token hasil simulasi bergantung pada alamat creator."); connectWallet(); return Promise.resolve(null); }
+    if (!account){ toast("Connect your wallet first — the simulated token address depends on the creator address."); connectWallet(); return Promise.resolve(null); }
     return verifyConfig(false).then(function(g){
-      if (!g || g.status !== "qualified"){ $("#simResult").innerHTML = '<div class="errbox">Simulasi dibatalkan: graduation gate belum QUALIFIED untuk identitas ini. Create path menegakkan gate yang sama — bukan hanya teks peringatan.</div>'; return null; }
-      $("#simResult").innerHTML = '<p class="hint" style="margin-top:10px">Mensimulasikan createLaunch lewat eth_call dari alamatmu…</p>';
+      if (!g || g.status !== "qualified"){ $("#simResult").innerHTML = '<div class="errbox">Simulation cancelled: the graduation gate is not QUALIFIED for this identity. The Create path enforces the same gate — not just warning text.</div>'; return null; }
+      $("#simResult").innerHTML = '<p class="hint" style="margin-top:10px">Simulating createLaunch via eth_call from your address…</p>';
       return ethCall(FACTORY, buildCreateData(), account).then(function(h){
         var token = decAddr(h, 0), curve = decAddr(h, 1);
-        $("#simResult").innerHTML = '<div class="okbox"><b>Simulasi sukses ✓ — launch ini valid.</b><br>Token yang akan lahir: <span class="mono">' + token + '</span><br>Kurva ALC: <span class="mono">' + curve + '</span><br>Silakan lanjut ke langkah 3 untuk mengirim transaksi aslinya.</div>';
+        $("#simResult").innerHTML = '<div class="okbox"><b>Simulation succeeded ✓ — this launch is valid.</b><br>Token that will be created: <span class="mono">' + token + '</span><br>ALC curve: <span class="mono">' + curve + '</span><br>Continue to step 3 to send the real transaction.</div>';
         return { token: token, curve: curve };
       }).catch(function(e){
-        $("#simResult").innerHTML = '<div class="errbox"><b>Simulasi revert.</b> ' + esc(e.message.slice(0, 200)) + '<br>Cek Config, nama/symbol, dan coba lagi — jangan kirim transaksi sebelum simulasi lolos.</div>';
+        $("#simResult").innerHTML = '<div class="errbox"><b>Simulate with revert.</b> ' + esc(e.message.slice(0, 200)) + '<br>Check the Config and name/symbol, then try again — do not send the transaction before the simulation passes.</div>';
         return null;
       });
     });
@@ -1737,54 +1768,54 @@ npm install viem</pre>
   $("#simBtn").addEventListener("click", function(){ simulateLaunch(); });
   $("#createForm").addEventListener("submit", function(e){
     e.preventDefault();
-    if (!account){ connectWallet(); toast("Connect wallet dulu untuk launch."); return; }
+    if (!account){ connectWallet(); toast("Connect your wallet first to launch."); return; }
     if (walletChain !== CHAIN_ID){ switchChain(); return; }
     var name = $("#fName").value.trim(), sym = ($("#fSymbol").value || "").trim().toUpperCase();
-    if (!name || !sym){ toast("Nama & symbol wajib diisi."); return; }
+    if (!name || !sym){ toast("Name & symbol are required."); return; }
     // Penegakan live Create path: kualifikasi ulang dari chain tepat sebelum
     // simulasi + tanda tangan. Status gate lama / draft lama tidak berlaku.
     verifyConfig(false).then(function(g){
       if (!g || g.status !== "qualified"){
-        $("#launchResult").innerHTML = '<div class="errbox"><b>Launch ditolak oleh graduation gate (' + esc((g && g.status || "none").toUpperCase()) + ').</b><br>Wallet tidak diminta menandatangani apa pun. ' + esc(gateGuidance()) + '</div>';
-        toast("Launch ditolak — gate belum QUALIFIED."); return null;
+        $("#launchResult").innerHTML = '<div class="errbox"><b>Launch rejected by the graduation gate (' + esc((g && g.status || "none").toUpperCase()) + ').</b><br>Your wallet was not asked to sign anything. ' + esc(gateGuidance()) + '</div>';
+        toast("Launch rejected — the gate is not QUALIFIED yet."); return null;
       }
       return simulateLaunch();
     }).then(function(sim){
-      if (!sim) { if (cfgGate.status === "qualified") toast("Launch dibatalkan — simulasi belum lolos."); return; }
+      if (!sim) { if (cfgGate.status === "qualified") toast("Launch cancelled — the simulation has not passed yet."); return; }
       var planKey = [name, sym, $("#fDesc").value.trim(), $("#fConfig").value.trim(), ($("#fConfigHash").value||"").trim().toLowerCase(), account].join("|");
       if (createPreviewKey !== planKey){
         createPreviewKey = planKey;
-        $("#launchResult").innerHTML = '<div class="okbox"><b>Rencana transaksi launch — belum dikirim, belum ditandatangani</b>' +
+        $("#launchResult").innerHTML = '<div class="okbox"><b>Launch transaction plan — not sent, not signed yet</b>' +
           '<div class="kv"><span>Token</span><b>' + esc(name) + " ($" + esc(sym) + ")</b></div>" +
           '<div class="kv"><span>Config</span><b>#' + esc($("#fConfig").value.trim()) + " · QUALIFIED · hash " + esc((cfgGate.hash||"").slice(0,18)) + '…</b></div>' +
-          '<div class="kv"><span>Fee pemilik pilihan</span><b>' + esc(feeLabelText()) + ' (berlaku sesuai split Config)</b></div>' +
-          '<div class="kv"><span>Prediksi token / kurva</span><b>' + shortAddr(sim.token) + " / " + shortAddr(sim.curve) + "</b></div>" +
-          '<div class="kv"><span>Transaksi</span><b>createLaunch ke factory ' + shortAddr(FACTORY) + ' · value 0 ETH + gas testnet</b></div>' +
-          '<p class="hint" style="margin:8px 0 0">Klik tombol launch sekali lagi untuk konfirmasi eksplisit dan membuka wallet. Mengubah form membatalkan preview ini.</p></div>';
-        $("#launchSubmitBtn").textContent = "Konfirmasi launch & tanda tangan di wallet";
+          '<div class="kv"><span>Chosen owner fee</span><b>' + esc(feeLabelText()) + ' (applies per the Config split)</b></div>' +
+          '<div class="kv"><span>Predicted token / curve</span><b>' + shortAddr(sim.token) + " / " + shortAddr(sim.curve) + "</b></div>" +
+          '<div class="kv"><span>Transaction</span><b>createLaunch to factory ' + shortAddr(FACTORY) + ' · value 0 ETH + testnet gas</b></div>' +
+          '<p class="hint" style="margin:8px 0 0">Click the launch button once more to explicitly confirm and open your wallet. Changing the form cancels this preview.</p></div>';
+        $("#launchSubmitBtn").textContent = "Confirm launch & sign in wallet";
         return;
       }
       createPreviewKey = null;
-      $("#launchResult").innerHTML = '<p class="hint" style="margin-top:12px">Wallet dibuka — konfirmasi transaksi createLaunch di wallet kamu…</p>';
+      $("#launchResult").innerHTML = '<p class="hint" style="margin-top:12px">Wallet opened — confirm the createLaunch transaction in your wallet…</p>';
       return sendTx({ to: FACTORY, data: buildCreateData(), value: 0n }).then(function(hash){
-        $("#launchResult").innerHTML = '<div class="okbox"><b>Transaksi launch terkirim!</b><br>Hash: <a href="' + EXPLORER + '/tx/' + hash + '" target="_blank" rel="noopener" class="mono">' + hash + '</a><br>Menunggu receipt…</div>';
+        $("#launchResult").innerHTML = '<div class="okbox"><b>Launch transaction sent!</b><br>Hash: <a href="' + EXPLORER + '/tx/' + hash + '" target="_blank" rel="noopener" class="mono">' + hash + '</a><br>Waiting for the receipt…</div>';
         return waitReceipt(hash).then(function(r){
-          if (r.status !== "0x1") throw new Error("Launch revert di chain.");
+          if (r.status !== "0x1") throw new Error("Launch reverted on-chain.");
           var lg = (r.logs || []).filter(function(x){ return x.topics && x.topics[0] === LAUNCH_CREATED_TOPIC; })[0];
           var token = lg ? "0x" + lg.topics[1].slice(26) : sim.token;
           var curve = lg ? "0x" + lg.topics[2].slice(26) : sim.curve;
-          $("#launchResult").innerHTML = '<div class="okbox"><b>🎉 Token $' + esc(sym) + ' resmi lahir on-chain!</b><br>Token: <a href="' + EXPLORER + '/address/' + token + '" target="_blank" rel="noopener" class="mono">' + token + '</a><br>Kurva ALC: <span class="mono">' + curve + '</span><br>Tx: <a href="' + EXPLORER + '/tx/' + hash + '" target="_blank" rel="noopener" class="mono">' + shortAddr(hash) + '…</a><br><br>Token ini sekarang bisa di-trade di kurvanya. Scan ulang daftar Launches untuk melihatnya, uji buy/sell, lalu lanjutkan checklist Builder Program sampai draf aplikasi leaderboard.</div>';
-          toast("Launch berhasil on-chain 🎉");
+          $("#launchResult").innerHTML = '<div class="okbox"><b>🎉 Token $' + esc(sym) + ' is officially live on-chain!</b><br>Token: <a href="' + EXPLORER + '/address/' + token + '" target="_blank" rel="noopener" class="mono">' + token + '</a><br>ALC curve: <span class="mono">' + curve + '</span><br>Tx: <a href="' + EXPLORER + '/tx/' + hash + '" target="_blank" rel="noopener" class="mono">' + shortAddr(hash) + '…</a><br><br>This token can now be traded on its curve. Rescan the Launches list to see it, test buys/sells, then continue the Builder Program checklist through to the leaderboard application draft.</div>';
+          toast("Launch succeeded on-chain 🎉");
           scanLaunches();
         });
       });
     }).catch(function(err){
-      $("#launchResult").innerHTML = '<div class="errbox">Launch gagal: ' + esc(err && err.message ? err.message.slice(0, 220) : "dibatalkan") + '</div>';
+      $("#launchResult").innerHTML = '<div class="errbox">Launch failed: ' + esc(err && err.message ? err.message.slice(0, 220) : "cancelled") + '</div>';
     });
   });
   $("#copyPlanBtn").addEventListener("click", function(){
     var tmp = document.createElement("div"); tmp.innerHTML = $("#sdkPreview").innerHTML;
-    copyText(tmp.textContent, "Kode launch plan tersalin.");
+    copyText(tmp.textContent, "Launch plan code copied.");
   });
 
   /* ===== Address table ===== */
@@ -1815,7 +1846,7 @@ npm install viem</pre>
   function feeLabelText(){
     var v = ownerFeeCustom ? parseFloat($("#customFee").value) : ownerFee;
     if (!isFinite(v) || v < 0) v = 0;
-    return String(v).replace(".", ",") + "%";
+    return String(v) + "%";
   }
   function feePercentNumber(){
     var v = ownerFeeCustom ? parseFloat($("#customFee").value) : ownerFee;
@@ -1827,17 +1858,17 @@ npm install viem</pre>
     $("#sumName").textContent = name;
     $("#sumFee").textContent = fee;
     $("#stFee").textContent = fee;
-    $("#feeNote").innerHTML = "Fee pilihan: <b>" + esc(fee) + "</b>. Ini preferensi pemilik — fee yang benar-benar berlaku ditentukan Config yang disetujui/direview (split Creator/Partner di dalam Config). Kalau fee pilihan tidak didukung Config, halaman menampilkan preset yang didukung dan kamu memilih ulang; tidak ada fee yang dipaksakan diam-diam.";
+    $("#feeNote").innerHTML = "Chosen fee: <b>" + esc(fee) + "</b>. This is an owner preference — the fee that actually applies is determined by the approved/reviewed Config (the Creator/Partner split inside the Config). If the chosen fee is not supported by the Config, this page shows the supported presets and lets you choose again; no fee is ever forced silently.";
     var echo = $("#createFeeEcho"); if (echo) echo.textContent = fee;
     var fs = $("#feeSupport");
     if (fs){
       if (ownerFeeCustom){
-        fs.innerHTML = '<div class="warn" style="margin:12px 0 4px"><b>Fee kustom ' + esc(fee) + ' belum tentu didukung Config yang disetujui.</b>Preset fee pemilik yang didukung Builder Program: <b>1%</b>, <b>1,5%</b>, <b>2%</b>. Pilih salah satu preset di bawah, atau buktikan dukungan fee kustom dari split Creator/Partner Config yang kamu kualifikasi — halaman tidak akan memaksakan fee yang tidak didukung.<div class="fee-seg"><button type="button" data-fee-preset="1">Pakai 1%</button><button type="button" data-fee-preset="1.5">Pakai 1,5%</button><button type="button" data-fee-preset="2">Pakai 2%</button></div></div>';
+        fs.innerHTML = '<div class="warn" style="margin:12px 0 4px"><b>A custom fee of ' + esc(fee) + ' may not be supported by the approved Config.</b> Supported Builder Program owner fee presets: <b>1%</b>, <b>1.5%</b>, <b>2%</b>. Choose one of the presets below, or prove custom-fee support from the Creator/Partner split of the Config you qualify — this page will not force an unsupported fee.<div class="fee-seg"><button type="button" data-fee-preset="1">Use 1%</button><button type="button" data-fee-preset="1.5">Use 1.5%</button><button type="button" data-fee-preset="2">Use 2%</button></div></div>';
       } else {
-        fs.innerHTML = '<div class="okbox" style="margin-top:12px">Fee <b>' + esc(fee) + '</b> adalah preset yang didukung (1% / 1,5% / 2%). Fee final tetap mengikuti split Creator/Partner di Config yang dikualifikasi.</div>';
+        fs.innerHTML = '<div class="okbox" style="margin-top:12px">Fee <b>' + esc(fee) + '</b> is a supported preset (1% / 1.5% / 2%). The final fee still follows the Creator/Partner split in the qualified Config.</div>';
       }
     }
-    $("#lifeStep1").textContent = "Nama: " + name + " · fee pemilik pilihan: " + fee + " (1% / 1,5% / 2% / kustom). Atur di bagian Builder Program di atas.";
+    $("#lifeStep1").textContent = "Name: " + name + " · chosen owner fee: " + fee + " (1% / 1.5% / 2% / custom). Set it in the Builder Program section above.";
     if (document.activeElement !== $("#appName")) $("#appName").value = name;
     $("#builderPrompt").textContent =
       "Build a token launchpad for GIWA Sepolia (chain ID 91342) using the Ammora TypeScript SDK.\n\n" +
@@ -1855,7 +1886,7 @@ npm install viem</pre>
     var tg = ($("#appTelegram").value || "").trim();
     var x = ($("#appX").value || "").trim();
     $("#appDraft").value =
-      "Ammora Builder Program — aplikasi leaderboard (draf, belum dikirim)\n" +
+      "Ammora Builder Program — leaderboard application (draft, not sent yet)\n" +
       "Project name: " + (name || "—") + "\n" +
       "Website: " + (site || "—") + "\n" +
       "Telegram: " + (tg || "—") + "\n" +
@@ -1863,7 +1894,7 @@ npm install viem</pre>
       "Network: GIWA Sepolia testnet (Chain ID 91342)\n" +
       "SDK: @ammora-protocol/sdk@0.4.4\n" +
       "Owner fee preference: " + feeLabelText() + "\n" +
-      "Catatan: post X tidak wajib; sorotan X dipilih Ammora setelah review.";
+      "Note: an X post is not required; X spotlights are chosen by Ammora after review.";
   }
   $$("#feeSeg button").forEach(function(b){ b.addEventListener("click", function(){
     $$("#feeSeg button").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
@@ -1881,10 +1912,10 @@ npm install viem</pre>
     document.getElementById(id).addEventListener("input", syncDraft);
   });
   $("#copyPromptBtn").addEventListener("click", function(){
-    copyText($("#builderPrompt").textContent, "Prompt builder tersalin — tempel ke asisten AI pilihanmu.");
+    copyText($("#builderPrompt").textContent, "Builder prompt copied — paste it into your AI assistant of choice.");
   });
   $("#copyDraftBtn").addEventListener("click", function(){
-    copyText($("#appDraft").value, "Draf aplikasi tersalin — kirim sendiri lewat ammora.org/builders.");
+    copyText($("#appDraft").value, "Application draft copied — send it yourself via ammora.org/builders.");
   });
   document.addEventListener("click", function(e){
     var b = e.target && e.target.closest ? e.target.closest("[data-fee-preset]") : null;
@@ -1893,11 +1924,11 @@ npm install viem</pre>
     $$("#feeSeg button").forEach(function(x){ x.setAttribute("aria-pressed", x.getAttribute("data-fee") === v ? "true" : "false"); });
     ownerFeeCustom = false; ownerFee = parseFloat(v);
     $("#customFeeWrap").classList.add("hidden");
-    syncBuilder(); toast("Fee pemilik diatur ke preset " + feeLabelText() + ".");
+    syncBuilder(); toast("Owner fee set to the " + feeLabelText() + " preset.");
   });
   var copyInstall = $("#copyInstallBtn");
   if (copyInstall) copyInstall.addEventListener("click", function(){
-    copyText("npm install --save-exact @ammora-protocol/sdk@0.4.4", "Perintah install SDK 0.4.4 tersalin.");
+    copyText("npm install --save-exact @ammora-protocol/sdk@0.4.4", "SDK 0.4.4 install command copied.");
   });
   syncBuilder();
 
